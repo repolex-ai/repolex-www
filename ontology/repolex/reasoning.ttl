@@ -1,0 +1,100 @@
+@prefix ast: <https://repolex.ai/ontology/extracts/tree-sitter/tree-sitter/v0.25/core/> .
+@prefix ast-x: <https://repolex.ai/ontology/repolex/ast-extension/> .
+@prefix lsp: <https://repolex.ai/ontology/extracts/microsoft/multilspy/v0.0.15/core/> .
+@prefix lsp-x: <https://repolex.ai/ontology/repolex/lsp-extension/> .
+@prefix git: <https://repolex.ai/ontology/extracts/gitpython-developers/GitPython/v3.1.46/core/> .
+@prefix gh: <https://repolex.ai/ontology/extracts/github/rest-api/v2026-03-10/> .
+@prefix gh-x: <https://repolex.ai/ontology/repolex/gh-extension/> .
+@prefix sem: <https://repolex.ai/ontology/repolex/semantic-categories/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://repolex.ai/ontology/repolex/reasoning> a owl:Ontology ;
+    rdfs:label "Reasoning Ontology" ;
+    rdfs:comment "OWL 2 RL inference rules for the repolex knowledge graph. Defines inverse, transitive, and chain properties that enable automatic inference of implicit relationships. Requires a reasoner (owlrl) to materialize." ;
+    owl:versionInfo "1.0" .
+
+lsp-x:callSource a owl:ObjectProperty ;
+    rdfs:label "call source" ;
+    rdfs:comment "Inverse of lsp-x:callTarget. Inferred by reasoner: if A lsp-x:callTarget B, then B lsp-x:callSource A. Enables 'who calls this function?' queries without storing both directions." ;
+    owl:inverseOf lsp-x:callTarget .
+
+lsp-x:importSource a owl:ObjectProperty ;
+    rdfs:label "import source" ;
+    rdfs:comment "Inverse of lsp-x:importTarget. Inferred by reasoner: if module A imports module B, then B lsp-x:importSource A. Enables 'who imports this module?' queries." ;
+    owl:inverseOf lsp-x:importTarget .
+
+lsp-x:paramFromArg a owl:ObjectProperty ;
+    rdfs:label "parameter from argument" ;
+    rdfs:comment "Inverse of lsp-x:argToParam. Inferred by reasoner: if argument A flows to parameter P, then P receives from A. Enables 'what arguments feed this parameter?' queries." ;
+    owl:inverseOf lsp-x:argToParam .
+
+lsp-x:callFromReturn a owl:ObjectProperty ;
+    rdfs:label "call from return" ;
+    rdfs:comment "Inverse of lsp-x:returnToCall. Inferred by reasoner: if return R flows to call site C, then C receives from R. Enables 'what return values reach this call?' queries." ;
+    owl:inverseOf lsp-x:returnToCall .
+
+git:childCommit a owl:ObjectProperty ;
+    rdfs:label "child commit" ;
+    rdfs:comment "Inverse of git:parent. Inferred by reasoner: if commit B has parent A, then A has child B. Enables 'what commits came after this one?' queries." ;
+    owl:inverseOf git:parent .
+
+ast-x:containedInBlob a owl:ObjectProperty ;
+    rdfs:label "contained in blob" ;
+    rdfs:comment "Inverse of ast-x:sourceBlobNode. Inferred by reasoner: if node N is in blob B, then B contains N. Enables 'what nodes are in this blob?' queries." ;
+    owl:inverseOf ast-x:sourceBlobNode .
+
+git:parent a owl:TransitiveProperty .
+
+lsp-x:transitivelyImports a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "transitively imports" ;
+    rdfs:comment "Transitive closure of import relationships. If module A imports B and B imports C, the reasoner infers A transitivelyImports C. Enables full dependency tree queries without recursion." ;
+    rdfs:subPropertyOf lsp-x:importTarget .
+
+ast:parent a owl:TransitiveProperty .
+
+ast-x:importResolvesTo a owl:ObjectProperty ;
+    rdfs:label "import resolves to" ;
+    rdfs:comment "Inferred: follows from import statement through its resolution node to the LSP-resolved target location. Chain: importStatement --resolutionNode--> node --importTarget--> location." ;
+    owl:propertyChainAxiom (ast-x:resolutionNode lsp-x:importTarget) .
+
+git:Commit owl:disjointWith git:Blob .
+git:Commit owl:disjointWith git:Tree .
+git:Commit owl:disjointWith git:Tag .
+git:Blob owl:disjointWith git:Tree .
+git:Blob owl:disjointWith git:Tag .
+git:Tree owl:disjointWith git:Tag .
+
+gh:Issue owl:disjointWith gh:PullRequest .
+gh:Issue owl:disjointWith gh:PullRequestReview .
+gh:PullRequest owl:disjointWith gh:IssueComment .
+gh:Label owl:disjointWith gh:Milestone .
+
+ast-x:IfStatement owl:disjointWith ast-x:ForStatement .
+ast-x:IfStatement owl:disjointWith ast-x:WhileStatement .
+ast-x:IfStatement owl:disjointWith ast-x:SwitchStatement .
+ast-x:ForStatement owl:disjointWith ast-x:WhileStatement .
+ast-x:ForStatement owl:disjointWith ast-x:SwitchStatement .
+ast-x:WhileStatement owl:disjointWith ast-x:SwitchStatement .
+
+ast-x:FunctionDefinition owl:disjointWith ast-x:ClassDefinition .
+ast-x:FunctionDefinition owl:disjointWith ast-x:ImportStatement .
+ast-x:ClassDefinition owl:disjointWith ast-x:ImportStatement .
+
+ast-x:Parameter owl:disjointWith ast-x:Assignment .
+ast-x:ParameterList owl:disjointWith ast-x:Parameter .
+
+ast-x:filePath a owl:FunctionalProperty .
+
+ast-x:sourceBlobNode a owl:FunctionalProperty .
+
+ast-x:parameterIndex a owl:FunctionalProperty .
+
+gh-x:headSha a owl:FunctionalProperty .
+gh-x:mergeCommitSha a owl:FunctionalProperty .
+
+ast-x:ExtendsClause rdfs:subClassOf sem:Inheritance .
+ast-x:ImplementsClause rdfs:subClassOf sem:Inheritance .
+ast-x:InheritanceSpecifier rdfs:subClassOf sem:Inheritance .
+ast-x:ElseClause rdfs:subClassOf sem:ControlFlow .

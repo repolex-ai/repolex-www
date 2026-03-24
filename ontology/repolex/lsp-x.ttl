@@ -1,0 +1,89 @@
+@prefix ast: <https://repolex.ai/ontology/extracts/tree-sitter/tree-sitter/v0.25/core/> .
+@prefix lsp: <https://repolex.ai/ontology/extracts/microsoft/multilspy/v0.0.15/core/> .
+@prefix lsp-x: <https://repolex.ai/ontology/repolex/lsp-extension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://repolex.ai/ontology/repolex/lsp-extension> a owl:Ontology ;
+    rdfs:label "LSP Extension Ontology" ;
+    rdfs:comment "Properties and metrics derived from LSP data via multilspy resolution and call graph analysis." ;
+    owl:versionInfo "1.0" .
+
+lsp-x:argToParam a owl:ObjectProperty ;
+    rdfs:label "argument to parameter" ;
+    rdfs:comment "Links an argument expression at a call site to the parameter definition it passes to. Populated by dataflow analysis after LSP call resolution." ;
+    rdfs:domain ast:Node ;
+    rdfs:range ast:Node .
+
+lsp-x:returnToCall a owl:ObjectProperty ;
+    rdfs:label "return to call" ;
+    rdfs:comment "Links a return statement to the call site that receives its value. Populated by dataflow analysis tracking return value flow." ;
+    rdfs:domain ast:Node ;
+    rdfs:range ast:Node .
+
+lsp-x:callTarget a owl:ObjectProperty ;
+    rdfs:label "call target" ;
+    rdfs:comment "The resolved definition/location of a call site, populated by multilspy LSP DefinitionRequest." ;
+    rdfs:domain ast:Node ;
+    rdfs:range lsp:Location .
+
+lsp-x:importTarget a owl:ObjectProperty ;
+    rdfs:label "import target" ;
+    rdfs:comment "The resolved location of an imported module/symbol, populated by multilspy LSP resolution." ;
+    rdfs:domain ast:Node ;
+    rdfs:range lsp:Location .
+
+lsp-x:importModule a owl:DatatypeProperty ;
+    rdfs:label "import module" ;
+    rdfs:comment "The module name or path being imported (e.g., 'react', 'lodash', './utils/helper'). Extracted from the import statement source text. Convenience property for quick access to import target without LSP resolution." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:string .
+
+lsp-x:importSymbol a owl:DatatypeProperty ;
+    rdfs:label "import symbol" ;
+    rdfs:comment "Specific symbol name imported from the module (e.g., 'useState' from 'react', 'Path' from 'pathlib'). Optional — not present for wildcard or module-level imports." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:string .
+
+lsp-x:callTargetFile a owl:DatatypeProperty ;
+    rdfs:label "call target file" ;
+    rdfs:comment "Repository-relative file path of the call target, extracted from LSP Location response. Convenience property for quick access without following lsp-x:callTarget." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:string .
+
+lsp-x:callTargetLine a owl:DatatypeProperty ;
+    rdfs:label "call target line" ;
+    rdfs:comment "Line number where the call target is defined, extracted from LSP Location response. Convenience property for quick access without following lsp-x:callTarget." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:nonNegativeInteger .
+
+lsp-x:callTargetName a owl:DatatypeProperty ;
+    rdfs:label "call target name" ;
+    rdfs:comment "Symbol name of the call target, extracted from LSP Hover response (best-effort). Convenience property for displaying target name without additional lookups." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:string .
+
+lsp-x:callsCount a owl:DatatypeProperty ;
+    rdfs:label "calls count" ;
+    rdfs:comment "Fan-out: Number of distinct functions this function calls. Computed by counting distinct lsp-x:callTarget triples where the subject is a call site within this function." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:nonNegativeInteger .
+
+lsp-x:calledByCount a owl:DatatypeProperty ;
+    rdfs:label "called by count" ;
+    rdfs:comment "Fan-in: Number of distinct callers that call this function. Computed by counting how many call sites have lsp-x:callTarget pointing to this function." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:nonNegativeInteger .
+
+lsp-x:inheritanceDepth a owl:DatatypeProperty ;
+    rdfs:label "inheritance depth" ;
+    rdfs:comment "Distance from root class in the inheritance hierarchy. Deep hierarchies can be harder to understand. Computed from LSP TypeHierarchyRequest (supertypes traversal)." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:nonNegativeInteger .
+
+lsp-x:childClassCount a owl:DatatypeProperty ;
+    rdfs:label "child class count" ;
+    rdfs:comment "Number of direct subclasses. Changes to classes with many children have wide ripple effects. Computed from LSP TypeHierarchyRequest (subtypes count)." ;
+    rdfs:domain ast:Node ;
+    rdfs:range xsd:nonNegativeInteger .
