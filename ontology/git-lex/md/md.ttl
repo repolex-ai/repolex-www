@@ -1,0 +1,31 @@
+@prefix md: <https://repolex.ai/ontology/git-lex/md/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://repolex.ai/ontology/git-lex/md> a owl:Ontology ;
+    rdfs:label "git-lex Markdown Ontology" ;
+    rdfs:comment "Properties extracted from markdown body text. Links, structure, and content." ;
+    owl:versionInfo "0.2" .
+
+md:linksTo a owl:ObjectProperty ;
+    rdfs:label "links to" ;
+    rdfs:comment "A [[wikilink]] from this document's body to another document. RESOLVED links carry an IRI object (the target document); an UNRESOLVED/broken wikilink falls back to a flat string literal (the raw link text) — the extractor emits both forms on this same predicate (nquad.rs:759 resolved, :765 unresolved). Doc-to-doc relationship." .
+
+md:mentions a owl:ObjectProperty ;
+    rdfs:label "mentions" ;
+    rdfs:comment "An @mention in this document's body — a reference to a named entity/handle. Emitted by the body extractor (main.rs:2047)." .
+
+md:internalLink a owl:ObjectProperty ;
+    rdfs:label "internal link" ;
+    rdfs:comment "A markdown link [text](path) that resolves to a file within the repo. (DECORATIVE — not currently emitted by the extractor; reconcile pending.)" .
+
+md:externalLink a owl:DatatypeProperty ;
+    rdfs:label "external link" ;
+    rdfs:comment "A markdown link [text](https://...) pointing to an external URL. (DECORATIVE — not currently emitted by the extractor; reconcile pending.)" ;
+    rdfs:range xsd:anyURI .
+
+md:unresolvedLink a owl:DatatypeProperty ;
+    rdfs:label "unresolved link" ;
+    rdfs:comment "A markdown link [text](path) where the target file does not exist in the repo. (DECORATIVE — not currently emitted by the extractor; reconcile pending.)" ;
+    rdfs:range xsd:string .
