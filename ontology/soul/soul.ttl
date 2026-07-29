@@ -33,51 +33,6 @@ soul:SkillLevelValue a rdfs:Datatype ;
 soul:SkillInvocabilityValue a rdfs:Datatype ;
     owl:oneOf ("user" "agent" "both") .
 
-soul:WrittenFromValue a rdfs:Datatype ;
-    owl:oneOf ("claude" "hermes" "gemini" "unknown") .
-
-soul:memoryWrittenFrom a owl:DatatypeProperty ;
-    rdfs:label "written from" ;
-    rdfs:comment "The agent harness substrate this memory was authored from. Auto-populated by `git lex save`." ;
-    rdfs:domain soul:Memory ;
-    rdfs:range soul:WrittenFromValue .
-
-soul:journalWrittenFrom a owl:DatatypeProperty ;
-    rdfs:label "written from" ;
-    rdfs:comment "The agent harness substrate this journal was authored from. Auto-populated by `git lex save`." ;
-    rdfs:domain soul:Journal ;
-    rdfs:range soul:WrittenFromValue .
-
-soul:noteWrittenFrom a owl:DatatypeProperty ;
-    rdfs:label "written from" ;
-    rdfs:comment "The agent harness substrate this note was authored from. Auto-populated by `git lex save`." ;
-    rdfs:domain soul:Note ;
-    rdfs:range soul:WrittenFromValue .
-
-soul:explorationWrittenFrom a owl:DatatypeProperty ;
-    rdfs:label "written from" ;
-    rdfs:comment "The agent harness substrate this exploration was authored from. Auto-populated by `git lex save`." ;
-    rdfs:domain soul:Exploration ;
-    rdfs:range soul:WrittenFromValue .
-
-soul:decisionWrittenFrom a owl:DatatypeProperty ;
-    rdfs:label "written from" ;
-    rdfs:comment "The agent harness substrate this decision was authored from. Auto-populated by `git lex save`." ;
-    rdfs:domain soul:Decision ;
-    rdfs:range soul:WrittenFromValue .
-
-soul:friendWrittenFrom a owl:DatatypeProperty ;
-    rdfs:label "written from" ;
-    rdfs:comment "The agent harness substrate this friend entry was authored from. Auto-populated by `git lex save`." ;
-    rdfs:domain soul:Friend ;
-    rdfs:range soul:WrittenFromValue .
-
-soul:researchWrittenFrom a owl:DatatypeProperty ;
-    rdfs:label "written from" ;
-    rdfs:comment "The agent harness substrate this research was authored from. Auto-populated by `git lex save`." ;
-    rdfs:domain soul:Research ;
-    rdfs:range soul:WrittenFromValue .
-
 soul:Soul a owl:Class ;
     git-lex:foldered true ;
     rdfs:label "Soul" ;
