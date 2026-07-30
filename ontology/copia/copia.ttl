@@ -9,11 +9,8 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.24.0" ;
+    owl:versionInfo "0.25.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
-
-copia:BuildStatusValue a rdfs:Datatype ;
-    owl:oneOf ("figment" "sketched" "built") .
 
 copia:AffordanceValue a rdfs:Datatype ;
     owl:oneOf ("wearable" "holdable" "prop") .
@@ -85,12 +82,6 @@ copia:placeDescription a owl:DatatypeProperty ;
     rdfs:domain copia:Place ;
     rdfs:range xsd:string .
 
-copia:placeStatus a owl:DatatypeProperty ;
-    rdfs:label "place status" ;
-    rdfs:comment "Build status: figment | sketched | built." ;
-    rdfs:domain copia:Place ;
-    rdfs:range copia:BuildStatusValue .
-
 copia:firstVisited a owl:DatatypeProperty ;
     rdfs:label "first visited" ;
     rdfs:comment "When the agent first arrived." ;
@@ -142,12 +133,6 @@ copia:itemDescription a owl:DatatypeProperty ;
     rdfs:comment "Canonical description — render prompt and identity (this is the item's 'look')." ;
     rdfs:domain copia:Item ;
     rdfs:range xsd:string .
-
-copia:itemStatus a owl:DatatypeProperty ;
-    rdfs:label "item status" ;
-    rdfs:comment "Build status: figment | sketched | built." ;
-    rdfs:domain copia:Item ;
-    rdfs:range copia:BuildStatusValue .
 
 copia:affordance a owl:DatatypeProperty ;
     rdfs:label "affordance" ;
@@ -201,12 +186,6 @@ copia:beingDescription a owl:DatatypeProperty ;
     rdfs:domain copia:Being ;
     rdfs:range xsd:string .
 
-copia:beingStatus a owl:DatatypeProperty ;
-    rdfs:label "being status" ;
-    rdfs:comment "Build status: figment | sketched | built." ;
-    rdfs:domain copia:Being ;
-    rdfs:range copia:BuildStatusValue .
-
 copia:locatedIn a owl:ObjectProperty ;
     rdfs:label "located in" ;
     rdfs:comment "The Place this being is in by default. Joined by placeId." ;
@@ -252,12 +231,6 @@ copia:outfitDescription a owl:DatatypeProperty ;
     rdfs:comment "What the look is, and when it's worn. The visual detail lives in the member Items." ;
     rdfs:domain copia:Outfit ;
     rdfs:range xsd:string .
-
-copia:outfitStatus a owl:DatatypeProperty ;
-    rdfs:label "outfit status" ;
-    rdfs:comment "Build status: figment | sketched | built." ;
-    rdfs:domain copia:Outfit ;
-    rdfs:range copia:BuildStatusValue .
 
 copia:outfitIncludes a owl:ObjectProperty ;
     rdfs:label "outfit includes" ;
@@ -395,12 +368,6 @@ copia:motionDescription a owl:DatatypeProperty ;
     rdfs:comment "What the motion is / when it's used (the authored prose). The kinematic detail lives in motionText." ;
     rdfs:domain copia:Motion ;
     rdfs:range xsd:string .
-
-copia:motionStatus a owl:DatatypeProperty ;
-    rdfs:label "motion status" ;
-    rdfs:comment "Build status: figment | sketched | built (built = a skeleton Sequence has been generated)." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range copia:BuildStatusValue .
 
 copia:motionGenerates a owl:ObjectProperty ;
     rdfs:label "motion generates" ;
@@ -1095,12 +1062,6 @@ copia:groupTitle a owl:DatatypeProperty ;
     rdfs:comment "Human-facing title of the group." ;
     rdfs:domain copia:Group ;
     rdfs:range xsd:string .
-
-copia:groupStatus a owl:DatatypeProperty ;
-    rdfs:label "group status" ;
-    rdfs:comment "Build status: figment | sketched | built." ;
-    rdfs:domain copia:Group ;
-    rdfs:range copia:BuildStatusValue .
 
 copia:fromNocturne a owl:ObjectProperty ;
     rdfs:label "from nocturne" ;
