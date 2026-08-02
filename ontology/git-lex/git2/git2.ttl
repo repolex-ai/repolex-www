@@ -51,9 +51,6 @@ git2:BlameHunk a owl:Class ;
     rdfs:comment "A contiguous run of lines attributed to one commit within a file's blame (git2::BlameHunk). Carries the original and final signatures for that hunk." .
 
 git2:id a owl:DatatypeProperty ;
-    rdfs:domain git2:Commit ;
-    rdfs:domain git2:IndexEntry ;
-    rdfs:domain git2:Blob ;
     rdfs:range xsd:string ;
     rdfs:label "id" ;
     rdfs:comment "The object id (Oid) as a hex string (git2 `id()`). Present on Commit and Blob; on an IndexEntry it is the entry's blob oid (git2 IndexEntry `id`), joining the entry to its Blob." .
