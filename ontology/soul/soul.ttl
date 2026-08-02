@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.8.4" .
+    owl:versionInfo "0.8.5" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -129,11 +129,6 @@ soul:outcome a owl:DatatypeProperty ;
     rdfs:comment "What happened." ;
     rdfs:domain soul:Decision ;
     rdfs:range soul:OutcomeValue .
-
-soul:supersededByFileId a owl:DatatypeProperty ;
-    rdfs:label "superseded by file id" ;
-    rdfs:comment "The repo-relative path of the file that replaces this one (a File id, per the suffix law). Write it on the OLD document when a newer one corrects or supersedes it, so a reader who lands on stale knowledge is pointed forward. The old document stays as history." ;
-    rdfs:range xsd:string .
 
 soul:Exploration a owl:Class ;
     git-lex:foldered true ;
