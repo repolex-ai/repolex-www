@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.9.1" .
+    owl:versionInfo "0.9.2" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -351,6 +351,8 @@ soul:dreamComposedAt a owl:DatatypeProperty ; owl:deprecated true ; rdfs:domain 
 soul:dreamComposedFor a owl:DatatypeProperty ; owl:deprecated true ; rdfs:domain soul:Dream ; rdfs:label "dreamComposedFor (deprecated)" .
 
 soul:WrittenFrom a owl:DatatypeProperty ; owl:deprecated true ; rdfs:label "WrittenFrom (deprecated)" .
+soul:writtenFrom a owl:DatatypeProperty ; owl:deprecated true ; rdfs:label "writtenFrom (deprecated)" ;
+    rdfs:comment "The PRE-RENAME form: never declared in any shipped ttl, but authored in early-era data (e.g. soul.Journal.writtenFrom, pre-v0.7) before the family took per-class names. Deprecated v0.9.2 because replay answers to what data SAYS, not what ttls blessed — W4R3Z's canary-session find." .
 soul:memoryWrittenFrom a owl:DatatypeProperty ; owl:deprecated true ; rdfs:label "memoryWrittenFrom (deprecated)" .
 soul:journalWrittenFrom a owl:DatatypeProperty ; owl:deprecated true ; rdfs:label "journalWrittenFrom (deprecated)" .
 soul:noteWrittenFrom a owl:DatatypeProperty ; owl:deprecated true ; rdfs:label "noteWrittenFrom (deprecated)" .
