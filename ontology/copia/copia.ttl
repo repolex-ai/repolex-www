@@ -9,7 +9,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.27.0" ;
+    owl:versionInfo "0.28.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -723,43 +723,51 @@ copia:sam3ExtractedAt a owl:DatatypeProperty ;
 
 copia:sceneLocation a owl:DatatypeProperty ;
     rdfs:label "scene location" ;
-    rdfs:comment "WHERE — setting/environment. Matches Moment field 'location'." ;
+    rdfs:comment "WHERE — setting/environment. Matches Moment field 'location'. On Place = authored default; on Moment = realized for this render." ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Place copia:Moment ) ] ;
     rdfs:range xsd:string .
 
 copia:sceneLighting a owl:DatatypeProperty ;
     rdfs:label "scene lighting" ;
-    rdfs:comment "Quality/direction/colour of light. Matches Moment field 'lighting'." ;
+    rdfs:comment "Quality/direction/colour of light. Matches Moment field 'lighting'. On Place = authored default; on Moment = realized." ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Place copia:Moment ) ] ;
     rdfs:range xsd:string .
 
 copia:sceneMood a owl:DatatypeProperty ;
     rdfs:label "scene mood" ;
-    rdfs:comment "Emotional atmosphere. Matches Moment field 'mood'." ;
+    rdfs:comment "Emotional atmosphere. Matches Moment field 'mood'. On Place = authored default; on Moment = realized." ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Place copia:Moment ) ] ;
     rdfs:range xsd:string .
 
 copia:sceneStyle a owl:DatatypeProperty ;
     rdfs:label "scene style" ;
-    rdfs:comment "Visual/artistic style. Matches Moment field 'style'." ;
+    rdfs:comment "Visual/artistic style. Matches Moment field 'style'. On Place = authored default; on Moment = realized." ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Place copia:Moment ) ] ;
     rdfs:range xsd:string .
 
 copia:sceneObjects a owl:DatatypeProperty ;
     rdfs:label "scene objects" ;
     rdfs:comment "Notable ambient objects. Matches Moment field 'objects'. Multi-valued on the Moment side (v0.18) — the eye emits a list of segment query-nouns; serializes as a Bag. On Place it's the authored default. (Cardinality is per-class: the Moment-side maxCardinality restriction was removed v0.18; Place untouched.)" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Place copia:Moment ) ] ;
     rdfs:range xsd:string ;
     copia:ordering "bag" .
 
 copia:scenePosture a owl:DatatypeProperty ;
     rdfs:label "scene posture" ;
     rdfs:comment "DEPRECATED (v0.12) — vestigial freeform string; never projected into a prompt (verified Day 71). Superseded by copia:pose (-> copia:Pose individual, queryable). Kept for back-compat reading of pre-v0.12 renders; do not write going forward." ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Being copia:Moment ) ] ;
     rdfs:range xsd:string .
 
 copia:sceneExpression a owl:DatatypeProperty ;
     rdfs:label "scene expression" ;
     rdfs:comment "Facial expression. On Being = default; on Moment = realized for this render." ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Being copia:Moment ) ] ;
     rdfs:range xsd:string .
 
 copia:sceneGaze a owl:DatatypeProperty ;
     rdfs:label "scene gaze" ;
     rdfs:comment "Gaze — direction and quality. On Being = default; on Moment = realized for this render." ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( copia:Being copia:Moment ) ] ;
     rdfs:range xsd:string .
 
 copia:sceneFraming a owl:DatatypeProperty ;
