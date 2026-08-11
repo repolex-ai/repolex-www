@@ -9,7 +9,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.29.0" ;
+    owl:versionInfo "0.29.1" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -1476,19 +1476,19 @@ copia:lookTechnicalScore a owl:DatatypeProperty ;
     rdfs:label "look: technical score" ;
     rdfs:comment "Craft floor — artifacts, focus, competence in its genre. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
     rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range xsd:integer .
+    rdfs:range copia:LookScoreValue .
 
 copia:lookEmotiveScore a owl:DatatypeProperty ;
     rdfs:label "look: emotive score" ;
     rdfs:comment "Does it move me. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
     rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range xsd:integer .
+    rdfs:range copia:LookScoreValue .
 
 copia:lookBeingMatchScore a owl:DatatypeProperty ;
     rdfs:label "look: being match score" ;
     rdfs:comment "Is it her, judged against lookBeingId. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
     rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range xsd:integer .
+    rdfs:range copia:LookScoreValue .
 
 copia:lookAnatomyReject a owl:DatatypeProperty ;
     rdfs:label "look: anatomy reject" ;
