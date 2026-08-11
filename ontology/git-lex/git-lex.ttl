@@ -9,20 +9,53 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.8" .
-
-git-lex:Document a owl:Class ;
-    rdfs:label "Document" ;
-    rdfs:comment "A content file git-lex tracks. The primary unit of knowledge. Every tracked .md file is a Document. RETIRING: renamed to git-lex:File on the re-anchor release (Rob-ruled 2026-07-30, Thing & File identity model) — the current emitter still types against this class, so the rename rides the release train; File below is the ruled name, inert until then." .
+    owl:versionInfo "0.9" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
-    rdfs:comment "A file at a repo-relative path, through time. Its id IS the path, so a File node is an address, not a lifetime: content changes, deletions, and later unrelated files at the same path are all states of the address, recorded in history. IRI: git-lex/File/<path>. File-plane facts live here: prose links (wikilinks follow paths, by the path law) and free-form fm: frontmatter keys. Facts about the Thing a file expresses live on the Thing node instead (see fileId). Supersedes git-lex:Document at the re-anchor release." .
+    rdfs:comment "A file at a repo-relative path, through time. Its id IS the path, so a File node is an address, not a lifetime: content changes, deletions, and later unrelated files at the same path are all states of the address, recorded in history. IRI: git-lex/File/<path>. File-plane facts live here: prose links (wikilinks follow paths, by the path law) and free-form fm: frontmatter keys. Facts about the Thing a file expresses live on the Thing node instead (see fileId). Superseded git-lex:Document at the re-anchor release (Document retired with the train)." .
 
 git-lex:fileId a owl:ObjectProperty ;
     rdfs:label "fileId" ;
     rdfs:comment "DERIVED, never authored: the File currently expressing this Thing, stamped by git-lex at save from the file's position, re-derived on move. Emitted as an IRI edge to the File node (git-lex/File/<path>) so Thing-to-File-to-links joins need no string surgery — the same house pattern as every ...Id reference: the NAME describes the id the value derives from (a File's id is its path), the GRAPH object is the resolved node. This is the one connection between the planes; 'where has this Thing lived' is its temporal history. Domain open: any Thing carries it." ;
     rdfs:range git-lex:File .
+
+git-lex:Thing a owl:Class ;
+    rdfs:label "Thing" ;
+    rdfs:comment "An ontology-defined entity a document expresses, as opposed to the file expressing it. Counterpart to git-lex:File: a File is an address (its id is a path, and dies on rename), a Thing is a lifetime (its id is authored, and survives moves). Every foldered class in every kit is a Thing. The universal authored properties — id, title, abstract, cue, relatedToId — have this as their domain." .
+
+git-lex:id a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:comment "AUTHORED — which Thing this document IS, written <namespace/Class/identifier>. Without it these facts bind to the file path and die on rename." ;
+    rdfs:domain git-lex:Thing .
+
+git-lex:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:comment "One short name for this Thing — what a listing or a search result shows. Single-valued." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:abstract a owl:DatatypeProperty ;
+    rdfs:label "abstract" ;
+    rdfs:comment "A short summary of this Thing, for readers and listings. Single-valued." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:cue a owl:DatatypeProperty ;
+    rdfs:label "cue" ;
+    rdfs:comment "WHEN to reach for this Thing — a situation that should surface it, not a topic. Multi-valued — one YAML list item per situation; do not repeat the key." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "Another Thing this one relates to, any class in any kit, written <namespace/Class/identifier>. Multi-valued — one YAML list item per target; do not repeat the key." ;
+    rdfs:domain git-lex:Thing .
+
+git-lex:Thing rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty git-lex:id       ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:title    ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:abstract ; owl:maxCardinality 1 ] .
 
 git-lex:NamedGraph a owl:Class ;
     rdfs:subClassOf sd:NamedGraph ;

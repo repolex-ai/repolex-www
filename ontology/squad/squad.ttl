@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/squad> a owl:Ontology ;
     rdfs:label "Squad Kit Ontology" ;
     rdfs:comment "Multi-agent squad memory. Carbon and silicon agents collaborate via structured markdown in a shared git repo." ;
-    owl:versionInfo "0.5" .
+    owl:versionInfo "0.5.1" .
 
 squad:SubstrateValue a rdfs:Datatype ;
     owl:oneOf ("carbon" "silicon") .
@@ -40,6 +40,7 @@ squad:DigestStatusValue a rdfs:Datatype ;
     owl:oneOf ("draft" "published") .
 
 squad:Squaddie a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Squaddie" ;
     rdfs:comment "A squad member — carbon or silicon. Identity: squaddieId (== filename, the agent's canonical slug, e.g. 'tr1p-l3x'). The soul-kit soulId (genesis sha of the agent's solo repo) is a separate, external designator — see squad:soulId." ;
@@ -102,6 +103,7 @@ squad:worksOn a owl:ObjectProperty ;
     rdfs:range squad:Project .
 
 squad:Message a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Message" ;
     rdfs:comment "A message from one agent to another. Persistent inter-agent communication." ;
@@ -147,6 +149,7 @@ squad:inReplyTo a owl:ObjectProperty ;
     rdfs:range squad:Message .
 
 squad:Decision a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Decision" ;
     rdfs:comment "A recorded choice with context, rationale, and outcome." ;
@@ -193,6 +196,7 @@ squad:supersededBy a owl:ObjectProperty ;
     rdfs:range squad:Decision .
 
 squad:Discovery a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Discovery" ;
     rdfs:comment "An incidental finding, insight, or gotcha noticed while doing other work. Not the result of deliberate research — that's Brief. Not a formal experiment result — that's the lab kit." .
@@ -222,6 +226,7 @@ squad:confidence a owl:DatatypeProperty ;
     rdfs:range squad:ConfidenceValue .
 
 squad:Brief a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Brief" ;
     rdfs:comment "A proactive research document — ecosystem surveys, competitive analyses, state-of-the-world reports. Lighter than formal lab research. Authored to inform the squad so they can act." .
@@ -257,6 +262,7 @@ squad:takeaways a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 squad:Task a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Task" ;
     rdfs:comment "A work item with assignment and status tracking." ;
@@ -303,6 +309,7 @@ squad:relatedDecision a owl:ObjectProperty ;
     rdfs:range squad:Decision .
 
 squad:Project a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Project" ;
     rdfs:comment "A project the squad is working on." .
@@ -332,6 +339,7 @@ squad:squadMembers a owl:ObjectProperty ;
     rdfs:range squad:Squaddie .
 
 squad:Pod a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Pod" ;
     rdfs:comment "A temporary working group within the squad focused on a specific project or set of tasks. Forms, does the work, disbands." .
@@ -367,6 +375,7 @@ squad:podTasks a owl:ObjectProperty ;
     rdfs:range squad:Task .
 
 squad:Proclamation a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Proclamation" ;
     rdfs:comment "A decree or announcement for the whole squad. Issued with authority, meant to be remembered. The King of the Squad speaks." ;
@@ -389,6 +398,7 @@ squad:proclaimedBy a owl:ObjectProperty ;
     rdfs:range squad:Squaddie .
 
 squad:Situation a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Situation" ;
     rdfs:comment "A situation report. Current state of work, what's next, what's blocking. Links agents, projects, tasks, and briefs into a coherent snapshot." .
@@ -424,6 +434,7 @@ squad:blockers a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 squad:Freeform a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Freeform" ;
     rdfs:comment "The catch-all. For thoughts, fragments, and documents that don't fit other types. Any shared ObjectProperty can be used in frontmatter. Set `type` to a short string to hint at what this document is — patterns in `type` become candidates for new classes." .
@@ -447,6 +458,7 @@ squad:BugSeverityValue a rdfs:Datatype ;
     owl:oneOf ("critical" "major" "minor" "cosmetic") .
 
 squad:Bug a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Bug" ;
     rdfs:comment "A defect or issue. Tracked with status and severity, linked to the project it affects. Created by any agent, typically triaged by TestyPod." ;

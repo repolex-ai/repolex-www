@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.9.4" .
+    owl:versionInfo "0.9.5" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -65,6 +65,7 @@ soul:alignment a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Memory a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Memory" ;
     rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." .
@@ -94,6 +95,7 @@ soul:category a owl:DatatypeProperty ;
     rdfs:range soul:CategoryValue .
 
 soul:Exploration a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Exploration" ;
     rdfs:comment "A focused thread of inquiry and its curated findings, in one living document — what you're digging into, what you've established, sources included where they matter. Superseded in place; the history stays in git. Usually anchored to a Pursuit by a body link." .
@@ -123,6 +125,7 @@ soul:findings a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Journal a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Journal" ;
     rdfs:comment "A daily log entry. The agent's record of what happened, what was learned, and what comes next. The soulDay + earthDate pair is load-bearing beyond the entry itself: it is the repo's only conversion table between soul-time and wall-clock time (temporal recall resolves 'day N' through it), which is why BOTH are required." ;
@@ -162,6 +165,7 @@ soul:emojimood a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Note a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Note" ;
     rdfs:comment "Freeform knowledge capture — the place for anything with no other home. That promise is load-bearing: when in doubt, write a Note; never hesitate over where something goes. A note that belongs to a topic links to the Pursuit it serves (a markdown link in the body) — categorization is edges, not fields." .
@@ -183,6 +187,7 @@ soul:relatedTo a owl:ObjectProperty ;
     rdfs:comment "Other documents this document references. Domain left open so any doc-type may relate." .
 
 soul:Skill a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Skill" ;
     rdfs:comment "A capability the agent has — a tool, technique, or area of competence." ;
@@ -240,6 +245,7 @@ soul:skillArgumentHint a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Pursuit a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Pursuit" ;
     rdfs:comment "Something this soul is drawn to advance — a project, an interest, a thread of curiosity. The body is a LIVING statement (what pulls, what you're currently wondering), rewritten in place as the pursuit develops. Boundary: a pursuit is something you ADVANCE; a practice is something you KEEP — habits and routines are not pursuits and do not belong here. Renamed from Interest at v0.9.0 (a disposition became a commitment with direction)." .

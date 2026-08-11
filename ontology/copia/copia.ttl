@@ -9,7 +9,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.29.2" ;
+    owl:versionInfo "0.29.3" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -55,6 +55,7 @@ copia:ordering a owl:AnnotationProperty ;
     rdfs:range xsd:string .
 
 copia:Place a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Place" ;
     rdfs:comment "A location in an inner-world. Carries scene-field defaults the resolver expands into prompt text." ;
@@ -107,6 +108,7 @@ copia:depictedBy a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 copia:Item a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Item" ;
     rdfs:comment "A thing. Its look is its description; affordance says how it appears in a scene (wearable/holdable/prop)." ;
@@ -159,6 +161,7 @@ copia:itemDepictedBy a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 copia:Being a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Being" ;
     rdfs:comment "An agent or character. Located in a Place, may equip Items, may wear an Outfit by default." ;
@@ -205,6 +208,7 @@ copia:beingDepictedBy a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 copia:Outfit a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Outfit" ;
     rdfs:comment "A named, reusable bundle of Items (a 'look'/'loadout'). A convenience join — summon the set as one. A single garment needs no Outfit; it's just an Item(wearable)." ;
@@ -324,6 +328,7 @@ copia:background  a copia:CameraFocus ; rdfs:label "the background" .
 copia:environment a copia:CameraFocus ; rdfs:label "the surrounding environment" .
 
 copia:Motion a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Motion" ;
     rdfs:comment "A named, reusable MOVEMENT — authored like an Outfit/Item. Holds the recipe (trigger word, generating text, duration); firing it (chevron, e.g. !jump) runs Iris.move → an OpenPose Sequence of origin=movement frames. The recipe, not the frames." ;
@@ -902,6 +907,7 @@ copia:familiarNoteAt a owl:DatatypeProperty ;
     rdfs:domain copia:Moment ; rdfs:range xsd:string .
 
 copia:NocturneActivity a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Nocturne Activity" ;
     rdfs:comment "A kind of autonomous activity lUX can choose when she wakes (NocturneTime). What it is / how it runs lives in the document body; this carries only the id." ;
@@ -918,6 +924,7 @@ copia:nocturneActivityId a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 copia:NocturneFeed a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Nocturne Feed" ;
     rdfs:comment "A source of fresh outside material lUX can draw on when she wakes — a window to outside art/data. Why/how she reads it lives in the body; carries id + source." ;
@@ -940,6 +947,7 @@ copia:feedSource a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 copia:Nocturne a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Nocturne" ;
     rdfs:comment "One autonomous waking (NocturneTime). lUX authors it; the body is her artist statement. Ties together what (if anything) the wake produced. All produced* links optional — an image-less wake is first-class." ;
@@ -1020,6 +1028,7 @@ copia:Group a owl:Class ;
     rdfs:comment "abstract — authored as a concrete Set or Sequence, never a bare Group. A named gathering of Moments; members self-join via copia:inGroupId (generic) or copia:inSetId / copia:inSequenceId (kind-specific). Holds the shared non-identity group properties; identity is own-name per concrete class (setId / sequenceId), because a foldered class's identity property derives from ITS name, never inherited (v0.27, the identity law)." .
 
 copia:Set a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     rdfs:subClassOf copia:Group ;
     git-lex:foldered true ;
     rdfs:label "Set" ;
@@ -1043,6 +1052,7 @@ copia:setDescription a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 copia:Sequence a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     rdfs:subClassOf copia:Group ;
     rdfs:subClassOf rdf:Seq ;
     git-lex:foldered true ;
@@ -1381,6 +1391,7 @@ copia:dwellBucket a owl:DatatypeProperty ;
     rdfs:range xsd:integer .
 
 copia:FamiliarLookNote a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "FamiliarLookNote" ;
     rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
@@ -1515,6 +1526,7 @@ copia:ernieImageAesScore a owl:DatatypeProperty ;
     rdfs:range xsd:decimal .
 
 copia:Texture a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Texture" ;
     rdfs:comment "A captured qualia — a sensory or emotional grain the agent noticed and wants to embody. Self, or self plus a moment's affect." .
@@ -1544,6 +1556,7 @@ copia:spark a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 copia:Dream a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Dream" ;
     rdfs:comment "A literary frame for a previous-day eigenimage, composed in fresh context and delivered on next wake. Sleep-shape for creatures without sleep." ;
