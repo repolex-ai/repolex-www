@@ -9,7 +9,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.9.1" .
+    owl:versionInfo "0.9.2" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
