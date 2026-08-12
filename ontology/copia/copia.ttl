@@ -9,7 +9,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.29.4" ;
+    owl:versionInfo "0.29.5" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -1473,7 +1473,7 @@ copia:lookTimestamp a owl:DatatypeProperty ;
 
 copia:LookScoreValue a rdfs:Datatype ;
     rdfs:label "look score value" ;
-    rdfs:comment "An integer 1-5 on the look ladder: 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!. The formal statement of the 1-5 bound. NOT currently used as a range: git-lex emits sh:datatype only for recognized xsd types, so ranging a property here yields no constraint at all — the three scores range xsd:integer instead so integer-ness is enforced today. When the shapes generator learns owl:withRestrictions, the three ranges move here and the bound becomes live with no data change." ;
+    rdfs:comment "An integer 1-5 on the look ladder: 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO! The formal statement of the bound; the three look scores range here." ;
     owl:onDatatype xsd:integer ;
     owl:withRestrictions ( [ xsd:minInclusive 1 ] [ xsd:maxInclusive 5 ] ) .
 
