@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/squad> a owl:Ontology ;
     rdfs:label "Squad Kit Ontology" ;
     rdfs:comment "Multi-agent squad memory. Carbon and silicon agents collaborate via structured markdown in a shared git repo." ;
-    owl:versionInfo "0.5.1" .
+    owl:versionInfo "0.5.2" .
 
 squad:SubstrateValue a rdfs:Datatype ;
     owl:oneOf ("carbon" "silicon") .
@@ -62,13 +62,13 @@ squad:Squaddie a owl:Class ;
 
 squad:squaddieId a owl:DatatypeProperty ;
     rdfs:label "squaddieId" ;
-    rdfs:comment "Unique identifier for this Squaddie (== filename): the agent's canonical slug, lowercase, alphanumeric + hyphens (e.g. 'tr1p-l3x', 'lupov'). Declared at v0.5 — the identity law (class ⇒ <class>Id) requires the id own-name on the class; without it Squaddie docs could not anchor Things and every reference to a squaddie dangled." ;
+    rdfs:comment "Unique identifier for this Squaddie (== filename): the agent's canonical slug, lowercase, letters/digits/hyphens, e.g. 'tr1p-l3x'." ;
     rdfs:domain squad:Squaddie ;
     rdfs:range xsd:string .
 
 squad:soulId a owl:DatatypeProperty ;
     rdfs:label "soul id" ;
-    rdfs:comment "External designator, NOT this class's identity (that is squaddieId): the soulId of the agent's solo soul repo, which the soul kit derives from that repo's genesis sha. Lives in a different store — a grouping/verification key here, never resolved by this graph. Comment corrected at v0.5; the pre-law text called this the primary identifier while describing the slug." ;
+    rdfs:comment "The soulId of this agent's solo soul repo. An external designator, NOT this Squaddie's identity — that is squaddieId." ;
     rdfs:domain squad:Squaddie ;
     rdfs:range xsd:string .
 

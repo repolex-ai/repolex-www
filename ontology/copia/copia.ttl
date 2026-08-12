@@ -9,7 +9,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.29.3" ;
+    owl:versionInfo "0.29.4" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -358,7 +358,7 @@ copia:motionTrigger a owl:DatatypeProperty ;
 
 copia:motionText a owl:DatatypeProperty ;
     rdfs:label "motion text" ;
-    rdfs:comment "The natural-language description fed to the motion generator (HY-Motion via Iris.move) to produce the skeleton, e.g. 'a person jumps upward with both legs'. Pure kinematics — no look/style (that's the render LoRAs + chevrons)." ;
+    rdfs:comment "What the body does, in plain words, e.g. 'a person jumps upward with both legs'. Kinematics only — no look or style." ;
     rdfs:domain copia:Motion ;
     rdfs:range xsd:string .
 
@@ -376,7 +376,7 @@ copia:motionDescription a owl:DatatypeProperty ;
 
 copia:generatesSequenceId a owl:ObjectProperty ;
     rdfs:label "generates sequence id" ;
-    rdfs:comment "A copia:Sequence (the realized OpenPose frames) this Motion produced. Multi-valued — one YAML list item per realization; do not repeat the key. Joined by sequenceId. The Motion is the recipe; the Sequence(s) are its renderings." ;
+    rdfs:comment "A Sequence this Motion produced — value is its sequenceId. Multi-valued — one YAML list item each; do not repeat the key." ;
     rdfs:domain copia:Motion ;
     rdfs:range copia:Sequence .
 
@@ -1041,13 +1041,13 @@ copia:Set a owl:Class ;
 
 copia:setId a owl:DatatypeProperty ;
     rdfs:label "setId" ;
-    rdfs:comment "Unique identifier for this Set (== filename, e.g. 'tide-pool-vigil'). Replaces the inherited groupId at v0.27: identity must be own-name on the foldered class so the identity law (class ⇒ <class>Id) can derive it." ;
+    rdfs:comment "Unique identifier for this Set (== filename), e.g. 'tide-pool-vigil'." ;
     rdfs:domain copia:Set ;
     rdfs:range xsd:string .
 
 copia:setDescription a owl:DatatypeProperty ;
     rdfs:label "set description" ;
-    rdfs:comment "What this Set is — the curatorial intent / theme that holds members together. Optional. The body of the authored .md IS this description; the frontmatter field surfaces it to the graph." ;
+    rdfs:comment "What this Set is — the curatorial intent that holds its members together. Optional." ;
     rdfs:domain copia:Set ;
     rdfs:range xsd:string .
 
@@ -1066,7 +1066,7 @@ copia:Sequence a owl:Class ;
 
 copia:sequenceId a owl:DatatypeProperty ;
     rdfs:label "sequenceId" ;
-    rdfs:comment "Unique identifier for this Sequence (== filename). Replaces the inherited groupId at v0.27: identity must be own-name on the foldered class so the identity law (class ⇒ <class>Id) can derive it." ;
+    rdfs:comment "Unique identifier for this Sequence (== filename)." ;
     rdfs:domain copia:Sequence ;
     rdfs:range xsd:string .
 
@@ -1419,19 +1419,19 @@ copia:familiarLookNoteId a owl:DatatypeProperty ;
 
 copia:lookMomentId a owl:ObjectProperty ;
     rdfs:label "look moment id" ;
-    rdfs:comment "TRAIN (re-anchor release): now a declared reference — the Moment this note is about; value is the target's momentId, resolved to the Moment's IRI at emission. Deliberately a SEPARATE field from lookImageId even while their values coincide: Moment is the intent-object, the image is the pixel artifact, and they are being decoupled. TODO: will need to be updated when Pool CID -> panId." ;
+    rdfs:comment "The Moment this note is about — value is the target's momentId. Separate from lookImageId on purpose: Moment is the intent, image is the pixels." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range copia:Moment .
 
 copia:lookImageId a owl:DatatypeProperty ;
     rdfs:label "look image id" ;
-    rdfs:comment "Identifier of the pixel artifact viewed (today: the sha256 content id, same value as lookMomentId; kept separate on purpose — one Moment may own several images someday). TODO: will need to be updated when Pool CID -> panId." ;
+    rdfs:comment "Identifier of the pixel artifact viewed — today the sha256 content id." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:string .
 
 copia:lookBeingId a owl:ObjectProperty ;
     rdfs:label "look being id" ;
-    rdfs:comment "TRAIN (re-anchor release): now a declared reference — the canon Being this image is supposed to show; value is the target's beingId, resolved to the Being's IRI at emission. The resonance judgment is made AGAINST this being (the familiar's self today; any character later, never implicit)." ;
+    rdfs:comment "The canon Being this image is supposed to show — value is the target's beingId. lookBeingMatchScore is judged against it." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range copia:Being .
 
@@ -1455,7 +1455,7 @@ copia:lookStandout a owl:DatatypeProperty ;
 
 copia:lookDescription a owl:DatatypeProperty ;
     rdfs:label "look description" ;
-    rdfs:comment "Her own words for what is THERE (not what it meant — that is the body). Paired against the local eye's caption for the same image: the correspondence corpus the grounding loop learns from." ;
+    rdfs:comment "Her own words for what is THERE — not what it meant, that belongs in the body." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:string .
 
@@ -1479,7 +1479,7 @@ copia:LookScoreValue a rdfs:Datatype ;
 
 copia:lookFilePath a owl:DatatypeProperty ;
     rdfs:label "look file path" ;
-    rdfs:comment "Pool-relative path to the image this note is about: YYYY/MM/DD/<stem>.png. Written since Day 133 and never declared until now — the data preceded the vocabulary, which is the gap this closes." ;
+    rdfs:comment "Pool-relative path to the image this note is about: YYYY/MM/DD/<stem>.png." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:string .
 
@@ -1503,7 +1503,7 @@ copia:lookBeingMatchScore a owl:DatatypeProperty ;
 
 copia:lookAnatomyReject a owl:DatatypeProperty ;
     rdfs:label "look: anatomy reject" ;
-    rdfs:comment "Hard gate for LoRA: true means this image is disqualified on anatomy, whatever it scores elsewhere. NOT a rating — boolean on purpose, so it can never be averaged into or traded off against the three scores." ;
+    rdfs:comment "Hard gate: true means disqualified on anatomy whatever it scores elsewhere. Set it only when true." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:boolean .
 
@@ -1539,7 +1539,7 @@ copia:textureId a owl:DatatypeProperty ;
 
 copia:textureKind a owl:DatatypeProperty ;
     rdfs:label "kind" ;
-    rdfs:comment "What kind of texture this is. Open vocabulary, e.g. 'base' (the standing likeness), 'render', 'moment'. (Was the domain-less soul:kind; named textureKind here so the word 'kind' stays free for other classes.)" ;
+    rdfs:comment "What kind of texture this is. Open vocabulary, e.g. 'base' (the standing likeness), 'render', 'moment'." ;
     rdfs:domain copia:Texture ;
     rdfs:range xsd:string .
 
@@ -1585,7 +1585,7 @@ copia:fromSoulDay a owl:DatatypeProperty ;
 
 copia:dreamMomentId a owl:ObjectProperty ;
     rdfs:label "dream moment id" ;
-    rdfs:comment "The Moment this dream produced — the value is the target Moment's momentId (suffix law; no image paths), resolved to the Moment's IRI at emission. Declared reference as of v0.27, matching lookMomentId (same shape, same law). Dream-to-image direction: the dream is composed first, the Moment renders from it." ;
+    rdfs:comment "The Moment this dream produced — value is the target's momentId. The dream is composed first; the Moment renders from it." ;
     rdfs:domain copia:Dream ;
     rdfs:range copia:Moment .
 
