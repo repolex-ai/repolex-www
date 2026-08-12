@@ -9,7 +9,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.9" .
+    owl:versionInfo "0.9.1" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -43,7 +43,7 @@ git-lex:abstract a owl:DatatypeProperty ;
 
 git-lex:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
-    rdfs:comment "WHEN to reach for this Thing — a situation that should surface it, not a topic. Multi-valued — one YAML list item per situation; do not repeat the key." ;
+    rdfs:comment "WHEN to reach for this Thing — name a moment you will be IN, not a topic; a good cue has a verb in it. Multi-valued — one YAML list item each; do not repeat the key." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
 
