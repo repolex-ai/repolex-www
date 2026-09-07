@@ -1,0 +1,32 @@
+@prefix pool: <https://repolex.ai/ontology/pool/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://repolex.ai/ontology/pool/>
+    a owl:Ontology ;
+    rdfs:label "Pool multimedia-store ontology" ;
+    rdfs:comment "The generic ontology of a content-addressed multimedia store with a graph and a SPARQL-gated vector index. Standalone: references no consumer application. v0.2 — pixel-domain cid (metadata-stable identity)." ;
+    owl:versionInfo "0.2.0" .
+
+pool:Object a owl:Class ;
+    rdfs:label "Pool object" ;
+    rdfs:comment "A single content-addressed item stored in Pool (an image, video, or any blob). Its identity is its content id (pool:cid). A consumer application may co-stamp its own id on the same object (e.g. copia:moment_id) — that is the association, and it does not make the Object depend on the consumer." .
+
+pool:cid a owl:DatatypeProperty ;
+    rdfs:label "content id" ;
+    rdfs:domain pool:Object ;
+    rdfs:comment "The object's content-addressed identity: sha256 of the PIXEL DATA, stable across metadata edits. CANONICAL (v0.2, Day 54, cross-repo contract w/ OpenIris eye.py:280): sha256 of the decoded pixel buffer normalized to 8-bit RGB (no alpha), row-major top-to-bottom, 3 bytes/pixel in R,G,B order. Palette expanded; grayscale replicated to R=G=B; alpha stripped; 16-bit downsampled to the high byte. Matches PIL Image.convert(\"RGB\").tobytes(). Pinned by tests/fixtures/pixelcid/. Because the address is the PIXELS, a recaption/re-see/pose-add leaves pool:cid UNCHANGED — metadata is annotation on a stable identity, so a metadata edit never rotates the cid or forces a filename rename. This is Pool's identity for the object — content-addressing is a STORAGE concept and belongs to Pool. A consumer's id (e.g. copia:momentId) is a SEPARATE, independent id in the consumer's namespace." .
+
+pool:blobPath a owl:DatatypeProperty ;
+    rdfs:label "blob path" ;
+    rdfs:domain pool:Object ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The object's on-disk location within the Pool blob tree, relative to the Pool root. Emitted by Pool::put. The vector sidecar (.npy) mirrors this path — see embed-on-see contract." .
+
+pool:createdAt a owl:DatatypeProperty ;
+    rdfs:label "created at" ;
+    rdfs:domain pool:Object ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "When the object was stored in Pool. Emitted by Pool::put. The canonical sort anchor for gallery/timeline reads (pool sorts by pool:createdAt, anchors on pool:cid)." .
