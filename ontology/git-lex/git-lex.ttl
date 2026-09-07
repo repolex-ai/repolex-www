@@ -9,7 +9,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.9.2" .
+    owl:versionInfo "0.17.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -18,16 +18,18 @@ git-lex:File a owl:Class ;
 git-lex:fileId a owl:ObjectProperty ;
     rdfs:label "fileId" ;
     rdfs:comment "DERIVED, never authored: the File currently expressing this Thing, stamped by git-lex at save from the file's position, re-derived on move. Emitted as an IRI edge to the File node (git-lex/File/<path>) so Thing-to-File-to-links joins need no string surgery — the same house pattern as every ...Id reference: the NAME describes the id the value derives from (a File's id is its path), the GRAPH object is the resolved node. This is the one connection between the planes; 'where has this Thing lived' is its temporal history. Domain open: any Thing carries it." ;
-    rdfs:range git-lex:File .
+    rdfs:range git-lex:File ;
+    rdfs:domain git-lex:Thing .
 
 git-lex:Thing a owl:Class ;
     rdfs:label "Thing" ;
-    rdfs:comment "An ontology-defined entity a document expresses, as opposed to the file expressing it. Counterpart to git-lex:File: a File is an address (its id is a path, and dies on rename), a Thing is a lifetime (its id is authored, and survives moves). Every foldered class in every kit is a Thing. The universal authored properties — id, title, abstract, cue, relatedToId — have this as their domain." .
+    rdfs:comment "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, dateCreated, dateUpdated, substrate, kitManaged — have this as their domain." .
 
 git-lex:id a owl:ObjectProperty ;
     rdfs:label "id" ;
     rdfs:comment "AUTHORED — which Thing this document IS, written <namespace/Class/identifier>. Without it these facts bind to the file path and die on rename." ;
-    rdfs:domain git-lex:Thing .
+    rdfs:domain git-lex:Thing ;
+    rdfs:range git-lex:Thing .
 
 git-lex:title a owl:DatatypeProperty ;
     rdfs:label "title" ;
@@ -37,9 +39,51 @@ git-lex:title a owl:DatatypeProperty ;
 
 git-lex:abstract a owl:DatatypeProperty ;
     rdfs:label "abstract" ;
-    rdfs:comment "A short summary of this Thing, for readers and listings. Single-valued." ;
+    rdfs:comment "GENERATED — what an agent made of this document. Automation may overwrite it; do not depend on it being current. For a value software reads, use description." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
+
+git-lex:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "CURATED — a short deliberate summary software may read, so what you write here matters. Exact use varies by class. Single-valued." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:dateCreated a owl:DatatypeProperty ;
+    rdfs:label "dateCreated" ;
+    rdfs:comment "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:dateTime .
+
+git-lex:dateUpdated a owl:DatatypeProperty ;
+    rdfs:label "dateUpdated" ;
+    rdfs:comment "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:dateTime .
+
+git-lex:kitManaged a owl:DatatypeProperty ;
+    rdfs:label "kitManaged" ;
+    rdfs:comment "True only in a file a KIT ships. git-lex may overwrite or delete it without asking — never add this to a document you wrote." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:boolean .
+
+git-lex:substrate a owl:DatatypeProperty ;
+    rdfs:label "substrate" ;
+    rdfs:comment "The model that last saved this document, as its exact id (claude-fable-5). Maintained by git-lex on save — do not hand-edit or guess it." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:Note a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Note" ;
+    rdfs:comment "The universal structured note: a scratchpad, capture, or thinking document with title, description, cues, tags, and links. Kit-specific notes (soul:Note, copia:Note, squad:Note) subclass this." .
+
+git-lex:Skill a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Skill" ;
+    rdfs:comment "An executable skill definition with instructions, scripts, or resources projected into agent substrate harnesses. Kit-specific skills (soul:Skill, copia:Skill) subclass this." .
 
 git-lex:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
@@ -50,12 +94,30 @@ git-lex:cue a owl:DatatypeProperty ;
 git-lex:relatedToId a owl:ObjectProperty ;
     rdfs:label "relatedToId" ;
     rdfs:comment "Another Thing this one relates to, any class in any kit, written <namespace/Class/identifier>. Multi-valued — one YAML list item per target; do not repeat the key." ;
-    rdfs:domain git-lex:Thing .
+    rdfs:domain git-lex:Thing ;
+    rdfs:range git-lex:Thing .
 
 git-lex:Thing rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id       ; owl:maxCardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty git-lex:title    ; owl:maxCardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty git-lex:abstract ; owl:maxCardinality 1 ] .
+    [ a owl:Restriction ; owl:onProperty git-lex:id          ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:title       ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:abstract    ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:description ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:dateCreated ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:dateUpdated ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:substrate   ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:kitManaged  ; owl:maxCardinality 1 ] .
+
+git-lex:foldered a owl:AnnotationProperty ;
+    rdfs:label "foldered" ;
+    rdfs:domain owl:Class ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "True when init should scaffold a folder for this class and its documents are authored as files. A class without it is graph-only — real in the ontology, but with no folder and nothing to create." .
+
+git-lex:authoringGuidance a owl:AnnotationProperty ;
+    rdfs:label "authoringGuidance" ;
+    rdfs:domain owl:Class ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Guidance for whoever writes a document of this class — what belongs in the body. Delivered by `git lex create` and written into the class's __<Class>.md template; it does not land in the document itself. NEVER enforced: gates no save, raises no warning, absent from verify." .
 
 git-lex:NamedGraph a owl:Class ;
     rdfs:subClassOf sd:NamedGraph ;
@@ -118,12 +180,6 @@ git-lex:optionalKit a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "optionalKit" ;
     rdfs:comment "An optional kit installed in this repo (repo.yml `optional_kits:`). Multi-valued — one triple per kit." .
-
-git-lex:substrate a owl:DatatypeProperty ;
-    rdfs:domain git-lex:Repo ;
-    rdfs:range xsd:string ;
-    rdfs:label "substrate" ;
-    rdfs:comment "A harness substrate declared for this repo (repo.yml `substrates:`). Multi-valued — one triple per substrate." .
 
 git-lex:SpoEvent a owl:Class ;
     rdfs:label "SpoEvent" ;
