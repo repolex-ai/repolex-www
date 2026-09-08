@@ -10,7 +10,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.33.0" ;
+    owl:versionInfo "0.34.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -31,24 +31,6 @@ copia:OriginValue a rdfs:Datatype ;
         "claude-code-share"
         "import"
     ) .
-
-copia:PreferenceFlagValue a rdfs:Datatype ;
-    owl:oneOf ("pick" "reject") .
-
-copia:ActorValue a rdfs:Datatype ;
-    owl:oneOf ("human" "familiar" "baseline") .
-
-copia:JudgmentAxisValue a rdfs:Datatype ;
-    owl:oneOf ("preference" "identity") .
-
-copia:DuelKindValue a rdfs:Datatype ;
-    owl:oneOf ("ab" "choice-k" "bws" "sheet-rank") .
-
-copia:TraceKindValue a rdfs:Datatype ;
-    owl:oneOf ("visit" "dwell" "revisit" "pin") .
-
-copia:ImageFidelityValue a rdfs:Datatype ;
-    owl:oneOf ("thumb" "fullres") .
 
 copia:ordering a owl:AnnotationProperty ;
     rdfs:label "ordering" ;
@@ -338,59 +320,6 @@ copia:group       a copia:CameraFocus ; rdfs:label "the group together" .
 copia:background  a copia:CameraFocus ; rdfs:label "the background" .
 copia:environment a copia:CameraFocus ; rdfs:label "the surrounding environment" .
 
-copia:Motion a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    git-lex:foldered true ;
-    rdfs:label "Motion" ;
-    rdfs:comment "A named, reusable MOVEMENT — authored like an Outfit/Item. Holds the recipe (trigger word, generating text, duration); firing it (chevron, e.g. !jump) runs Iris.move → an OpenPose Sequence of origin=movement frames. The recipe, not the frames." ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty copia:motionId ;
-        owl:cardinality 1
-    ] .
-
-copia:motionId a owl:DatatypeProperty ;
-    rdfs:label "motionId" ;
-    rdfs:comment "Unique identifier for this motion (== filename, e.g. 'twirl', 'jump')." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range xsd:string .
-
-copia:motionName a owl:DatatypeProperty ;
-    rdfs:label "motion name" ;
-    rdfs:comment "Short handle for the motion." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range xsd:string .
-
-copia:motionTrigger a owl:DatatypeProperty ;
-    rdfs:label "motion trigger" ;
-    rdfs:comment "The chevron/speech token that FIRES this motion (e.g. 'jump' for !jump). Unique among motions; how speech summons the stick figure to move." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range xsd:string .
-
-copia:motionText a owl:DatatypeProperty ;
-    rdfs:label "motion text" ;
-    rdfs:comment "What the body does, in plain words, e.g. 'a person jumps upward with both legs'. Kinematics only — no look or style." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range xsd:string .
-
-copia:motionFrames a owl:DatatypeProperty ;
-    rdfs:label "motion frames" ;
-    rdfs:comment "Output frame count @30fps (the clip length). 60=2s, 180=6s, 360=12s; ceiling 540 (18s, the trained-quality limit)." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range xsd:integer .
-
-copia:motionDescription a owl:DatatypeProperty ;
-    rdfs:label "motion description" ;
-    rdfs:comment "What the motion is / when it's used (the authored prose). The kinematic detail lives in motionText." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range xsd:string .
-
-copia:generatesSequenceId a owl:ObjectProperty ;
-    rdfs:label "generates sequence id" ;
-    rdfs:comment "A Sequence this Motion produced — value is its sequenceId. Multi-valued — one YAML list item each; do not repeat the key." ;
-    rdfs:domain copia:Motion ;
-    rdfs:range copia:Sequence .
-
 copia:Depictable a owl:Class ;
     rdfs:label "Depictable" ;
     rdfs:comment "abstract — not authored as files. The union of things a Moment can depict (Being/Item/Outfit/Place). Gives copia:depictsId a single range IRI." .
@@ -498,21 +427,7 @@ copia:Moment a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:height ;         owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sam3ExtractedAt ;owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:chevronString ;  owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:pixelSourceMomentId ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:humanPreferenceFlag ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:humanPreferenceAt ;      owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:humanSteerToward ;       owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:humanSteerAway ;         owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:humanSteerWish ;         owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:humanNote ;              owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:humanNoteAt ;            owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarPreferenceFlag ; owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarPreferenceAt ;   owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarSteerToward ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarSteerAway ;      owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarSteerWish ;      owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarNote ;           owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarNoteAt ;         owl:maxCardinality 1 ] .
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:pixelSourceMomentId ;    owl:maxCardinality 1 ] .
 
 copia:momentId a owl:DatatypeProperty ;
     rdfs:label "momentId" ;
@@ -867,181 +782,6 @@ copia:sceneNarrative a owl:DatatypeProperty ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
-copia:humanPreferenceFlag a owl:DatatypeProperty ;
-    rdfs:label "human preference flag" ;
-    rdfs:comment "The Human's (Rob's) whole-image verdict on this render: pick | reject. See copia:PreferenceFlagValue." ;
-    rdfs:domain copia:Moment ; rdfs:range copia:PreferenceFlagValue .
-copia:humanPreferenceAt a owl:DatatypeProperty ;
-    rdfs:label "human preference at" ;
-    rdfs:comment "ISO-8601 timestamp when the Human set their PreferenceFlag." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:humanSteerToward a owl:DatatypeProperty ;
-    rdfs:label "human steer toward" ;
-    rdfs:comment "Human steering — comma-separated tokens for things DEPICTED the Human wants MORE of. Feeds the steering / LoRA dataset." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:humanSteerAway a owl:DatatypeProperty ;
-    rdfs:label "human steer away" ;
-    rdfs:comment "Human steering — comma-separated tokens for things DEPICTED the Human wants LESS of." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:humanSteerWish a owl:DatatypeProperty ;
-    rdfs:label "human steer wish" ;
-    rdfs:comment "Human steering — comma-separated tokens for things ABSENT the Human wants ADDED." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:humanNote a owl:DatatypeProperty ;
-    rdfs:label "human note" ;
-    rdfs:comment "The Human's freeform prose note on this render — meaning/context/reaction, not a steering directive." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:humanNoteAt a owl:DatatypeProperty ;
-    rdfs:label "human note at" ;
-    rdfs:comment "ISO-8601 timestamp when the Human set their Note." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-
-copia:familiarPreferenceFlag a owl:DatatypeProperty ;
-    rdfs:label "familiar preference flag" ;
-    rdfs:comment "The Familiar's (lUX's) whole-image verdict on this render: pick | reject. See copia:PreferenceFlagValue." ;
-    rdfs:domain copia:Moment ; rdfs:range copia:PreferenceFlagValue .
-copia:familiarPreferenceAt a owl:DatatypeProperty ;
-    rdfs:label "familiar preference at" ;
-    rdfs:comment "ISO-8601 timestamp when the Familiar set their PreferenceFlag." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:familiarSteerToward a owl:DatatypeProperty ;
-    rdfs:label "familiar steer toward" ;
-    rdfs:comment "Familiar steering — comma-separated tokens for things DEPICTED the Familiar wants MORE of." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:familiarSteerAway a owl:DatatypeProperty ;
-    rdfs:label "familiar steer away" ;
-    rdfs:comment "Familiar steering — comma-separated tokens for things DEPICTED the Familiar wants LESS of." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:familiarSteerWish a owl:DatatypeProperty ;
-    rdfs:label "familiar steer wish" ;
-    rdfs:comment "Familiar steering — comma-separated tokens for things ABSENT the Familiar wants ADDED." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:familiarNote a owl:DatatypeProperty ;
-    rdfs:label "familiar note" ;
-    rdfs:comment "The Familiar's freeform prose note on this render — meaning/context/reaction, not a steering directive." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-copia:familiarNoteAt a owl:DatatypeProperty ;
-    rdfs:label "familiar note at" ;
-    rdfs:comment "ISO-8601 timestamp when the Familiar set their Note." ;
-    rdfs:domain copia:Moment ; rdfs:range xsd:string .
-
-copia:NocturneActivity a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    git-lex:foldered true ;
-    rdfs:label "Nocturne Activity" ;
-    rdfs:comment "A kind of autonomous activity lUX can choose when she wakes (NocturneTime). What it is / how it runs lives in the document body; this carries only the id." ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty copia:nocturneActivityId ;
-        owl:cardinality 1
-    ] .
-
-copia:nocturneActivityId a owl:DatatypeProperty ;
-    rdfs:label "nocturneActivityId" ;
-    rdfs:comment "Unique identifier for this activity (== filename, e.g. 'dream-a-place')." ;
-    rdfs:domain copia:NocturneActivity ;
-    rdfs:range xsd:string .
-
-copia:NocturneFeed a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    git-lex:foldered true ;
-    rdfs:label "Nocturne Feed" ;
-    rdfs:comment "A source of fresh outside material lUX can draw on when she wakes — a window to outside art/data. Why/how she reads it lives in the body; carries id + source." ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty copia:nocturneFeedId ;
-        owl:cardinality 1
-    ] .
-
-copia:nocturneFeedId a owl:DatatypeProperty ;
-    rdfs:label "nocturneFeedId" ;
-    rdfs:comment "Unique identifier for this feed (== filename, e.g. 'aesthetic-periodical-x')." ;
-    rdfs:domain copia:NocturneFeed ;
-    rdfs:range xsd:string .
-
-copia:feedSource a owl:DatatypeProperty ;
-    rdfs:label "feed source" ;
-    rdfs:comment "Where to fetch this feed — URL / path / handle. The one structured field the machinery parses; everything else is the body." ;
-    rdfs:domain copia:NocturneFeed ;
-    rdfs:range xsd:string .
-
-copia:Nocturne a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    git-lex:foldered true ;
-    rdfs:label "Nocturne" ;
-    rdfs:comment "One autonomous waking (NocturneTime). lUX authors it; the body is her artist statement. Ties together what (if anything) the wake produced. All produced* links optional — an image-less wake is first-class." ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty copia:nocturneId ;
-        owl:cardinality 1
-    ] .
-
-copia:nocturneId a owl:DatatypeProperty ;
-    rdfs:label "nocturneId" ;
-    rdfs:comment "Unique identifier for this waking (== filename, e.g. '2026-06-10-tide-vigil')." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range xsd:string .
-
-copia:wokeSoulDay a owl:DatatypeProperty ;
-    rdfs:label "woke soul day" ;
-    rdfs:comment "Soul day on which this waking happened." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range xsd:integer .
-
-copia:wokeOn a owl:DatatypeProperty ;
-    rdfs:label "woke on" ;
-    rdfs:comment "Earth date/time of the waking." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range xsd:dateTime .
-
-copia:seededByDream a owl:DatatypeProperty ;
-    rdfs:label "seeded by dream" ;
-    rdfs:comment "The dream that seeded this waking — the copia:Dream id / filename it read on wake (class graduated from soul: in v0.24). Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range xsd:string .
-
-copia:choseNocturneActivityId a owl:ObjectProperty ;
-    rdfs:label "chose nocturne activity id" ;
-    rdfs:comment "The NocturneActivity lUX chose for this waking. Joined by nocturneActivityId. Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range copia:NocturneActivity .
-
-copia:producedMomentId a owl:ObjectProperty ;
-    rdfs:label "produced moment id" ;
-    rdfs:comment "A Moment (rendered PNG) this waking produced. Multi-valued — one YAML list item per Moment; do not repeat the key. Joined by momentId. Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range copia:Moment .
-
-copia:producedGroupId a owl:ObjectProperty ;
-    rdfs:label "produced group id" ;
-    rdfs:comment "A Group (Set or Sequence) this waking produced. Multi-valued — one YAML list item per Group; do not repeat the key. Joined by the target's setId or sequenceId. Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range copia:Group .
-
-copia:producedPlaceId a owl:ObjectProperty ;
-    rdfs:label "produced place id" ;
-    rdfs:comment "A Place this waking created. Multi-valued — one YAML list item per Place; do not repeat the key. Joined by placeId. Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range copia:Place .
-
-copia:producedItemId a owl:ObjectProperty ;
-    rdfs:label "produced item id" ;
-    rdfs:comment "An Item this waking created. Multi-valued — one YAML list item per Item; do not repeat the key. Joined by itemId. Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range copia:Item .
-
-copia:producedBeingId a owl:ObjectProperty ;
-    rdfs:label "produced being id" ;
-    rdfs:comment "A Being this waking created. Multi-valued — one YAML list item per Being; do not repeat the key. Joined by beingId. Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range copia:Being .
-
-copia:producedOutfitId a owl:ObjectProperty ;
-    rdfs:label "produced outfit id" ;
-    rdfs:comment "An Outfit this waking created. Multi-valued — one YAML list item per Outfit; do not repeat the key. Joined by outfitId. Optional." ;
-    rdfs:domain copia:Nocturne ;
-    rdfs:range copia:Outfit .
-
 copia:Group a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     rdfs:label "Group" ;
@@ -1095,12 +835,6 @@ copia:groupTitle a owl:DatatypeProperty ;
     rdfs:comment "Human-facing title of the group." ;
     rdfs:domain copia:Group ;
     rdfs:range xsd:string .
-
-copia:fromNocturneId a owl:ObjectProperty ;
-    rdfs:label "from nocturne id" ;
-    rdfs:comment "The Nocturne (waking) this group was born from. Joined by nocturneId. Optional — a group can also be assembled in conversation." ;
-    rdfs:domain copia:Group ;
-    rdfs:range copia:Nocturne .
 
 copia:groupDepictedBy a owl:DatatypeProperty ;
     rdfs:label "group depicted by" ;
@@ -1224,197 +958,6 @@ copia:action a owl:ObjectProperty ;
     rdfs:comment "What the subject is doing — one copia:Action individual. Per-render. Searchable. Drives the suggestsPose expansion. Supersedes the vestigial sceneAction string." ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:Action .
-
-copia:Judgment a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    rdfs:label "Judgment" ;
-    rdfs:comment "ABSTRACT parent of Verdict/Duel/Trace — one recorded act of judging, by one actor, on one axis. Graph-only, event-born in the copia oxigraph. Never instantiated bare: every event is one of the three shapes." ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:judgmentId ;     owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:judgedAt ;       owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:actor ;          owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:judgmentAxis ;   owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:captureSurface ; owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookerModelId ;  owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:imageFidelity ;  owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:featuresetVersion ;owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:punctumNote ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:judgmentRunId ;  owl:maxCardinality 1 ] .
-
-copia:Verdict a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    rdfs:subClassOf copia:Judgment ;
-    rdfs:label "Verdict" ;
-    rdfs:comment "An ABSOLUTE judgment on ONE Moment: pick/reject (verdictFlag, the existing PreferenceFlag enum) and/or a calibration rating. rejectReason carries the failure taxonomy (free string until the vocabulary firms). Supersedes the XMP human/familiarPreferenceFlag write-path as the canonical pick store; the XMP fields remain as legacy reads until ingested." ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:verdictMoment ;  owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:verdictFlag ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:rating ;         owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:rejectReason ;   owl:maxCardinality 1 ] .
-
-copia:Duel a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    rdfs:subClassOf copia:Judgment ;
-    rdfs:label "Duel" ;
-    rdfs:comment "A RELATIVE judgment over a SHOWN SET of Moments — the set is part of the datum (a choice is only meaningful against what was offered). One class covers all relative shapes via duelKind: ab (chosenMoment), choice-k (chosenMoment from k shown), bws (bestMoment + worstMoment), sheet-rank (rankedMoment, ordered). shownMoment lists EVERY Moment offered, including the chosen/best/worst ones. duelTie true = judged too close to call (no chosenMoment). Derivation expands each Duel to pairwise constraints (BT/PL/MaxDiff)." ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:duelKind ;       owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:chosenMoment ;   owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:bestMoment ;     owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:worstMoment ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:duelTie ;        owl:maxCardinality 1 ] .
-
-copia:Trace a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    rdfs:subClassOf copia:Judgment ;
-    rdfs:label "Trace" ;
-    rdfs:comment "An IMPLICIT signal: visit/dwell/revisit/pin on one Moment. High-volume, zero-effort, intent-ambiguous — shapes the sampling PRIOR only, never the likelihood. Coarse dwellBucket, not milliseconds (no surveillance-grade tracking). Autonomous-loop shows are nobody's preference and are never recorded as Traces." ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:traceKind ;      owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:traceMoment ;    owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:dwellBucket ;    owl:maxCardinality 1 ] .
-
-copia:judgmentId a owl:DatatypeProperty ;
-    rdfs:label "judgment id" ;
-    rdfs:comment "THIS event's own id (identity field). Minted by the copia app at write time. Format decided at build; opaque to consumers." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range xsd:string .
-
-copia:judgedAt a owl:DatatypeProperty ;
-    rdfs:label "judged at" ;
-    rdfs:comment "When the judgment landed (event time, not derivation time)." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range xsd:dateTime .
-
-copia:actor a owl:DatatypeProperty ;
-    rdfs:label "actor" ;
-    rdfs:comment "WHOSE hand judged: human | familiar | baseline (enforced enum — see ActorValue for the no-persona-names / no-model-ids law). Stamped by the gate from ORIGIN, never trusted from a request body (SPEC_1 actor-in-disguise)." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range copia:ActorValue .
-
-copia:judgmentAxis a owl:DatatypeProperty ;
-    rdfs:label "judgment axis" ;
-    rdfs:comment "WHAT was judged: preference | identity (enforced enum, separate channels — a 'more her' vote must never average with a 'prettier' vote)." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range copia:JudgmentAxisValue .
-
-copia:captureSurface a owl:DatatypeProperty ;
-    rdfs:label "capture surface" ;
-    rdfs:comment "WHERE the judgment was captured: ab-tab | gallery | conversational | sheet-pass | ... (free string; names the surface, not the actor)." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range xsd:string .
-
-copia:lookerModelId a owl:DatatypeProperty ;
-    rdfs:label "looker model id" ;
-    rdfs:comment "Which MODEL held the look, for familiar/baseline actors (e.g. claude-opus-4-8, claude-fable-5). Substrate provenance: whether Opus-taste and Fable-taste are one taste or two is a measurable question only if every look records its looker. NULL for human." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range xsd:string .
-
-copia:imageFidelity a owl:DatatypeProperty ;
-    rdfs:label "image fidelity" ;
-    rdfs:comment "What resolution the judge saw: thumb | fullres (enforced enum). Thumb judgments are down-weighted at derivation." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range copia:ImageFidelityValue .
-
-copia:featuresetVersion a owl:DatatypeProperty ;
-    rdfs:label "featureset version" ;
-    rdfs:comment "Which Judgment Card recipe the judge was shown (metrics drift as the corpus grows — a score drifting later must never rewrite what the judge knew)." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range xsd:string .
-
-copia:punctumNote a owl:DatatypeProperty ;
-    rdfs:label "punctum note" ;
-    rdfs:comment "The felt WHY — the piercing itself, in the judge's words. The dense non-derivable heart of the event; also future steering vocabulary." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range xsd:string .
-
-copia:judgmentRunId a owl:DatatypeProperty ;
-    rdfs:label "judgment run id" ;
-    rdfs:comment "Groups a batch/session of judgments (a sheet pass, an AB session). NULL = hand-played one-off." ;
-    rdfs:domain copia:Judgment ;
-    rdfs:range xsd:string .
-
-copia:verdictMoment a owl:DatatypeProperty ;
-    rdfs:label "verdict moment" ;
-    rdfs:comment "Link → the ONE Moment judged; value is the bare momentId (cross-graph join key)." ;
-    rdfs:domain copia:Verdict ;
-    rdfs:range xsd:string .
-
-copia:verdictFlag a owl:DatatypeProperty ;
-    rdfs:label "verdict flag" ;
-    rdfs:comment "pick | reject (the existing enforced PreferenceFlag enum, reused)." ;
-    rdfs:domain copia:Verdict ;
-    rdfs:range copia:PreferenceFlagValue .
-
-copia:rating a owl:DatatypeProperty ;
-    rdfs:label "rating" ;
-    rdfs:comment "Sparse calibration rating (1-5) anchoring the latent scale across sessions/drift. Most Verdicts carry none." ;
-    rdfs:domain copia:Verdict ;
-    rdfs:range xsd:decimal .
-
-copia:rejectReason a owl:DatatypeProperty ;
-    rdfs:label "reject reason" ;
-    rdfs:comment "WHY a reject failed: artifact | anatomy | off-identity | off-mood | boring | ... Free string until the taxonomy firms (enum-ify at a later bump). Separates 'bad render' from 'not my taste' — crucial for LoRA cleaning." ;
-    rdfs:domain copia:Verdict ;
-    rdfs:range xsd:string .
-
-copia:duelKind a owl:DatatypeProperty ;
-    rdfs:label "duel kind" ;
-    rdfs:comment "The relative-judgment shape: ab | choice-k | bws | sheet-rank (enforced enum)." ;
-    rdfs:domain copia:Duel ;
-    rdfs:range copia:DuelKindValue .
-
-copia:shownMoment a owl:DatatypeProperty ;
-    rdfs:label "shown moment" ;
-    rdfs:comment "Link → EVERY Moment offered in this duel (bare momentIds, repeated; includes the chosen/best/worst ones). The shown set IS part of the datum. Multi-valued, unordered." ;
-    rdfs:domain copia:Duel ;
-    rdfs:range xsd:string ;
-    copia:ordering "bag" .
-
-copia:chosenMoment a owl:DatatypeProperty ;
-    rdfs:label "chosen moment" ;
-    rdfs:comment "Link → the winner (ab / choice-k duels). Absent when duelTie true." ;
-    rdfs:domain copia:Duel ;
-    rdfs:range xsd:string .
-
-copia:bestMoment a owl:DatatypeProperty ;
-    rdfs:label "best moment" ;
-    rdfs:comment "Link → the BEST pick of a bws duel." ;
-    rdfs:domain copia:Duel ;
-    rdfs:range xsd:string .
-
-copia:worstMoment a owl:DatatypeProperty ;
-    rdfs:label "worst moment" ;
-    rdfs:comment "Link → the WORST pick of a bws duel." ;
-    rdfs:domain copia:Duel ;
-    rdfs:range xsd:string .
-
-copia:rankedMoment a owl:DatatypeProperty ;
-    rdfs:label "ranked moment" ;
-    rdfs:comment "Link → the judge's ordering for a sheet-rank duel (bare momentIds, ORDERED best-first; may be partial — top-3 + bottom-1 is a valid ranking). Multi-valued, sequence." ;
-    rdfs:domain copia:Duel ;
-    rdfs:range xsd:string ;
-    copia:ordering "seq" .
-
-copia:duelTie a owl:DatatypeProperty ;
-    rdfs:label "duel tie" ;
-    rdfs:comment "true = judged too close to call; no chosenMoment. Ties are data (they mark near-boundary pairs the sampler should revisit at full-res)." ;
-    rdfs:domain copia:Duel ;
-    rdfs:range xsd:boolean .
-
-copia:traceKind a owl:DatatypeProperty ;
-    rdfs:label "trace kind" ;
-    rdfs:comment "visit | dwell | revisit | pin (enforced enum)." ;
-    rdfs:domain copia:Trace ;
-    rdfs:range copia:TraceKindValue .
-
-copia:traceMoment a owl:DatatypeProperty ;
-    rdfs:label "trace moment" ;
-    rdfs:comment "Link → the ONE Moment the implicit signal touched (bare momentId)." ;
-    rdfs:domain copia:Trace ;
-    rdfs:range xsd:string .
-
-copia:dwellBucket a owl:DatatypeProperty ;
-    rdfs:label "dwell bucket" ;
-    rdfs:comment "Coarse time-on-screen bucket for dwell traces (bucket scheme decided at build; deliberately not milliseconds)." ;
-    rdfs:domain copia:Trace ;
-    rdfs:range xsd:integer .
 
 copia:FamiliarLookNote a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
