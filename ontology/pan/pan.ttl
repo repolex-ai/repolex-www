@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.3.3" .
+    owl:versionInfo "0.3.4" .
 
 pan:Store a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
@@ -60,10 +60,94 @@ pan:height a owl:DatatypeProperty ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:integer .
 
-pan:caption a owl:DatatypeProperty ;
-    rdfs:label "caption" ;
-    rdfs:comment "The current caption TEXT — the most recent Caption record's text, for a reader who wants one line without following links." ;
+pan:shortDescription a owl:DatatypeProperty ;
+    rdfs:label "short description" ;
+    rdfs:comment "One sentence saying what this media shows. Written by the caption stage; do not write it by hand." ;
     rdfs:domain pan:Media ;
+    rdfs:range xsd:string .
+
+pan:longDescription a owl:DatatypeProperty ;
+    rdfs:label "long description" ;
+    rdfs:comment "A detailed, literal description of everything the media shows. The embedding is built from the image and this text together. Written by the caption stage." ;
+    rdfs:domain pan:Media ;
+    rdfs:range xsd:string .
+
+pan:sceneObjects a owl:DatatypeProperty ;
+    rdfs:label "scene objects" ;
+    rdfs:comment "Every distinct physical thing visible, one value each (person, hand, hair, rock). The segmentation prompts. Repeat the value, not the key." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneCamera a owl:DatatypeProperty ;
+    rdfs:label "scene camera" ;
+    rdfs:comment "camera angle: low angle, eye level, overhead. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneFraming a owl:DatatypeProperty ;
+    rdfs:label "scene framing" ;
+    rdfs:comment "shot framing: close-up, full body, wide. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:scenePosture a owl:DatatypeProperty ;
+    rdfs:label "scene posture" ;
+    rdfs:comment "body posture: standing, hunched, seated. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneGaze a owl:DatatypeProperty ;
+    rdfs:label "scene gaze" ;
+    rdfs:comment "where the subject looks: at viewer, away, down. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneExpression a owl:DatatypeProperty ;
+    rdfs:label "scene expression" ;
+    rdfs:comment "facial expression: calm, alert, sad. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneAction a owl:DatatypeProperty ;
+    rdfs:label "scene action" ;
+    rdfs:comment "what is happening: reading, reaching, still. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneEnergy a owl:DatatypeProperty ;
+    rdfs:label "scene energy" ;
+    rdfs:comment "energy level: quiet, tense, dynamic. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneMood a owl:DatatypeProperty ;
+    rdfs:label "scene mood" ;
+    rdfs:comment "overall mood: serene, ominous, playful. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneLighting a owl:DatatypeProperty ;
+    rdfs:label "scene lighting" ;
+    rdfs:comment "lighting: soft dusk, harsh, backlit. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneStyle a owl:DatatypeProperty ;
+    rdfs:label "scene style" ;
+    rdfs:comment "visual style: painterly, photoreal, surreal. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneMedium a owl:DatatypeProperty ;
+    rdfs:label "scene medium" ;
+    rdfs:comment "medium: photo, oil, charcoal, 3D render. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneLocation a owl:DatatypeProperty ;
+    rdfs:label "scene location" ;
+    rdfs:comment "where: studio, cliffside, server room. One short phrase." ;
+    rdfs:domain pan:Image ;
     rdfs:range xsd:string .
 
 pan:importedFrom a owl:DatatypeProperty ;
@@ -90,7 +174,7 @@ pan:Pose a owl:Class ;
 pan:Caption a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     rdfs:label "Caption" ;
-    rdfs:comment "One model's prose caption of an image. Several per image is normal — one per model, all kept. Re-captioning with the same model replaces that model's record." .
+    rdfs:comment "One model's whole answer about an image, verbatim (pan:text). Several per image is normal — one per model, all kept. Re-captioning with the same model replaces that model's record." .
 
 pan:Embedding a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
@@ -225,7 +309,7 @@ pan:overlayPath a owl:DatatypeProperty ;
 
 pan:text a owl:DatatypeProperty ;
     rdfs:label "text" ;
-    rdfs:comment "The caption prose." ;
+    rdfs:comment "The model's answer as it came back, unparsed." ;
     rdfs:domain pan:Caption ; rdfs:range xsd:string .
 
 pan:dim a owl:DatatypeProperty ;
