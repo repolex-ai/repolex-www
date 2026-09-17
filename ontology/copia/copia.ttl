@@ -11,7 +11,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.38.0" ;
+    owl:versionInfo "0.39.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -230,18 +230,6 @@ copia:outfitDepictedBy a owl:DatatypeProperty ;
     rdfs:domain copia:Outfit ;
     rdfs:range xsd:string .
 
-copia:SubjectView a owl:Class ;
-    rdfs:label "Subject View" ;
-    rdfs:comment "Which aspect of the subject faces the camera. The subject-facing axis. One per shot." .
-
-copia:front-view         a copia:SubjectView ; rdfs:label "front view" .
-copia:front-quarter-view a copia:SubjectView ; rdfs:label "three-quarter front view" .
-copia:side-view          a copia:SubjectView ; rdfs:label "side view" .
-copia:back-quarter-view  a copia:SubjectView ; rdfs:label "three-quarter back view" .
-copia:back-view          a copia:SubjectView ; rdfs:label "back view" .
-copia:top-view           a copia:SubjectView ; rdfs:label "seen from the top" .
-copia:bottom-view        a copia:SubjectView ; rdfs:label "seen from below" .
-
 copia:Depictable a owl:Class ;
     rdfs:label "Depictable" ;
     rdfs:comment "abstract — not authored as files. The union of things a Moment can depict (Being/Item/Outfit/Place). Gives copia:depictsId a single range IRI." .
@@ -286,7 +274,6 @@ copia:Moment a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sceneStyle ;     owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sceneFraming ;   owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sceneCamera ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:subjectView ;    owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:action ;         owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:pose ;           owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sceneEnergy ;    owl:maxCardinality 1 ] ;
@@ -591,12 +578,6 @@ copia:sceneCamera a owl:DatatypeProperty ;
     rdfs:comment "Legacy single packed string (view/angle/distance crammed into one). Kept for back-compat reading of pre-v0.11 renders; do not write going forward." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
-
-copia:subjectView a owl:ObjectProperty ;
-    rdfs:label "subject view" ;
-    rdfs:comment "Which aspect of the subject faces the camera — one copia:SubjectView individual. Per-render." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:SubjectView .
 
 copia:sceneEnergy a owl:DatatypeProperty ;
     rdfs:label "scene energy" ;
