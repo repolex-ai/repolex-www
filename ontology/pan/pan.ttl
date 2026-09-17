@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.6" .
+    owl:versionInfo "0.4.7" .
 
 pan:Node a owl:Class ;
     rdfs:subClassOf subtexture:Thing , git-lex:Thing ;
@@ -205,10 +205,15 @@ pan:isRejected a owl:DatatypeProperty ;
     rdfs:domain pan:Media ;
     rdfs:range xsd:boolean .
 
-pan:Photoset a owl:Class ;
+pan:MediaSet a owl:Class ;
     rdfs:subClassOf subtexture:Set , pan:Node ;
-    rdfs:label "Photoset" ;
-    rdfs:comment "An unordered set of Pan media a person curates; its own file photosets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it." .
+    rdfs:label "MediaSet" ;
+    rdfs:comment "An unordered set of Pan media of any kind (image, audio, video) a person curates; own file on disk; no ordering." .
+
+pan:ImageSet a owl:Class ;
+    rdfs:subClassOf pan:MediaSet ;
+    rdfs:label "ImageSet" ;
+    rdfs:comment "An unordered set of Pan media holding only pan:Image; its own file imagesets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it." .
 
 pan:Instance a owl:Class ;
     rdfs:subClassOf pan:Node ;
@@ -454,7 +459,7 @@ pan:Media rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:isPicked   ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:isRejected ; owl:maxCardinality 1 ] .
 
-pan:Photoset rdfs:subClassOf
+pan:MediaSet rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:createdDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:description ; owl:maxCardinality 1 ] .
