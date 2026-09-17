@@ -11,7 +11,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.40.0" ;
+    owl:versionInfo "0.41.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -254,7 +254,6 @@ copia:Moment a owl:Class ;
         owl:onProperty copia:momentId ;
         owl:cardinality 1
     ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sequence ;       owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:promptFragment ; owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:seed ;           owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:promptModel ;    owl:maxCardinality 1 ] ;
@@ -338,19 +337,6 @@ copia:inSetId a owl:ObjectProperty ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:Set ;
     copia:ordering "bag" .
-
-copia:inSequenceId a owl:ObjectProperty ;
-    rdfs:label "in sequence id" ;
-    rdfs:comment "A Sequence this Moment belongs to. Multi-valued — one YAML list item per Sequence; do not repeat the key. Joined by the sequence's id. Members SHOULD also declare copia:sequence for the ordinal position." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:Sequence ;
-    copia:ordering "bag" .
-
-copia:sequence a owl:DatatypeProperty ;
-    rdfs:label "sequence" ;
-    rdfs:comment "This Moment's ordinal position within a Sequence-group it's in (the comic-book/storyline case). Optional; absent = unordered membership." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range xsd:integer .
 
 copia:promptFragment a owl:DatatypeProperty ;
     rdfs:label "prompt fragment" ;
@@ -616,25 +602,6 @@ copia:setDescription a owl:DatatypeProperty ;
     rdfs:label "set description" ;
     rdfs:comment "What this Set is — the curatorial intent that holds its members together. Optional." ;
     rdfs:domain copia:Set ;
-    rdfs:range xsd:string .
-
-copia:Sequence a owl:Class ;
-    rdfs:subClassOf subtexture:Sequence ;
-    rdfs:subClassOf git-lex:Thing ;
-    rdfs:subClassOf rdf:Seq ;
-    git-lex:foldered true ;
-    rdfs:label "Sequence" ;
-    rdfs:comment "An ORDERED group of Moments (a storyline / comic). Members SHOULD declare copia:sequence." ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty copia:sequenceId ;
-        owl:cardinality 1
-    ] .
-
-copia:sequenceId a owl:DatatypeProperty ;
-    rdfs:label "sequenceId" ;
-    rdfs:comment "Unique identifier for this Sequence (== filename)." ;
-    rdfs:domain copia:Sequence ;
     rdfs:range xsd:string .
 
 copia:Pose a owl:Class ;
