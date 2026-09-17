@@ -11,7 +11,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.37.0" ;
+    owl:versionInfo "0.38.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -257,39 +257,6 @@ copia:Being  rdfs:subClassOf copia:Depictable .
 copia:Item   rdfs:subClassOf copia:Depictable .
 copia:Outfit rdfs:subClassOf copia:Depictable .
 
-copia:Sam3Region a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
-    rdfs:label "Sam3Region" ;
-    rdfs:comment "A SAM3-segmented region of a Moment — a generic visual entity (rock, hand, sky) bound to where it lives in the pixels. Reached from a Moment via copia:hasRegionId (v0.16; was copia:depictsId pre-v0.16). Graph-only (PNG-born, no .md). Identity: Sam3Region:<descriptor>/<NN>, per-descriptor per-Moment (rock/01, rock/02). Instance segmentation — one descriptor can yield many regions." ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:regionDescriptor ; owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:regionPolygon ;    owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:regionBbox ;       owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:regionScore ;      owl:maxCardinality 1 ] .
-
-copia:regionDescriptor a owl:DatatypeProperty ;
-    rdfs:label "region descriptor" ;
-    rdfs:comment "The singular noun this region IS (rock, hand, sky) — the SAM3 text query that found it. SINGULAR always (rock, never rocks) so corpus queries don't reconcile plurals." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:string .
-
-copia:regionPolygon a owl:DatatypeProperty ;
-    rdfs:label "region polygon" ;
-    rdfs:comment "Coarse vertex outline 'x0,y0;x1,y1;…' (~12-20 verts, Douglas-Peucker simplified from the SAM3 mask). Light enough for XMP; draws the outline with no disk hit. Pixel-exact work falls back to the sidecar RLE mask." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:string .
-
-copia:regionBbox a owl:DatatypeProperty ;
-    rdfs:label "region bbox" ;
-    rdfs:comment "Bounding box 'x0,y0,x1,y1' in pixels — the cheap locator + coarse crop." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:string .
-
-copia:regionScore a owl:DatatypeProperty ;
-    rdfs:label "region score" ;
-    rdfs:comment "SAM3 detection/grounding confidence (0–1)." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:decimal .
-
 copia:Moment a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     rdfs:label "Moment" ;
@@ -343,7 +310,6 @@ copia:Moment a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:renderPrompt ;   owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:width ;          owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:height ;         owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sam3ExtractedAt ;owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:chevronString ;  owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:pixelSourceMomentId ;    owl:maxCardinality 1 ] .
 
@@ -355,16 +321,9 @@ copia:momentId a owl:DatatypeProperty ;
 
 copia:depictsId a owl:ObjectProperty ;
     rdfs:label "depicts id" ;
-    rdfs:comment "A canon Thing present in this Moment's frame — a Being, Item, Outfit, or Place. Multi-valued — one YAML list item per Thing; do not repeat the key. Joined by the target's id; the kind is read from the target's rdf:type. The flat presence/retrieval layer; authored binding (who wears what) lives in the soul corpus, not here. PNG-derived pixel regions live in copia:hasRegionId (a separate channel)." ;
+    rdfs:comment "A canon Thing present in this Moment's frame — a Being, Item, Outfit, or Place. Multi-valued — one YAML list item per Thing; do not repeat the key. Joined by the target's id; the kind is read from the target's rdf:type. The flat presence/retrieval layer; authored binding (who wears what) lives in the soul corpus, not here." ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:Depictable ;
-    copia:ordering "bag" .
-
-copia:hasRegionId a owl:ObjectProperty ;
-    rdfs:label "has region id" ;
-    rdfs:comment "A SAM3-segmented region of this Moment — PNG-derived pixel evidence. Multi-valued — one YAML list item per region; do not repeat the key. Joined by the region's id (Sam3Region:<descriptor>/<NN>). Distinct from copia:depictsId (the canon cast); writer-known split preserved at stamp time. Re-extracted in place when iris.segment evolves." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:Sam3Region ;
     copia:ordering "bag" .
 
 copia:sourceMomentId a owl:ObjectProperty ;
@@ -571,12 +530,6 @@ copia:height a owl:DatatypeProperty ;
     rdfs:comment "Image height in pixels." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:integer .
-
-copia:sam3ExtractedAt a owl:DatatypeProperty ;
-    rdfs:label "sam3 extracted at" ;
-    rdfs:comment "When SAM3 region extraction last ran on this Moment. Set by `pool extract-regions` after iris.segment completes — even when zero regions were found, so 'ran but empty' is distinguishable from 'never ran.' Re-extraction tools query for marker absence or marker-before-threshold." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range xsd:dateTime .
 
 copia:sceneLocation a owl:DatatypeProperty ;
     rdfs:label "scene location" ;
