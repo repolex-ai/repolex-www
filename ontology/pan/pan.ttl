@@ -215,6 +215,16 @@ pan:ImageSet a owl:Class ;
     rdfs:label "ImageSet" ;
     rdfs:comment "An unordered set of Pan media holding only pan:Image; its own file imagesets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it." .
 
+pan:VideoSet a owl:Class ;
+    rdfs:subClassOf pan:MediaSet ;
+    rdfs:label "VideoSet" ;
+    rdfs:comment "Stub: an unordered set of Pan media holding only video; not yet implemented — no pan:Video media class exists yet and nothing writes one." .
+
+pan:AudioSet a owl:Class ;
+    rdfs:subClassOf pan:MediaSet ;
+    rdfs:label "AudioSet" ;
+    rdfs:comment "Stub: an unordered set of Pan media holding only audio; not yet implemented — no pan:Audio media class exists yet and nothing writes one." .
+
 pan:Instance a owl:Class ;
     rdfs:subClassOf pan:Node ;
     rdfs:label "Instance" ;
