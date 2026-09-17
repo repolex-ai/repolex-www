@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.5" .
+    owl:versionInfo "0.4.6" .
 
 pan:Node a owl:Class ;
     rdfs:subClassOf subtexture:Thing , git-lex:Thing ;
@@ -434,18 +434,18 @@ pan:depthMax a owl:DatatypeProperty ;
     rdfs:domain pan:Depth ; rdfs:range xsd:decimal .
 
 pan:Node rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] .
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] .
 
 pan:Store rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:mediaRoot ; owl:cardinality 1 ] .
 
 pan:Media rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:mediaPath  ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:mediaType  ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:sourceFile ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty git-lex:createdDate ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:createdDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:readyDate    ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:width      ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:height     ; owl:maxCardinality 1 ] ,
@@ -455,12 +455,12 @@ pan:Media rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:isRejected ; owl:maxCardinality 1 ] .
 
 pan:Photoset rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty git-lex:createdDate ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty git-lex:description ; owl:maxCardinality 1 ] .
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:createdDate ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:description ; owl:maxCardinality 1 ] .
 
 pan:Instance rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:fsRoot       ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:instanceMode ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:listenPort   ; owl:cardinality 1 ] ,
@@ -469,7 +469,7 @@ pan:Instance rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:sourceFormat ; owl:maxCardinality 1 ] .
 
 pan:Enrichment rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:path       ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] .
@@ -478,7 +478,7 @@ pan:RegionData rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:count      ; owl:cardinality 1 ] .
 
 pan:Region rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:descriptor ; owl:cardinality 1 ] ,
@@ -488,34 +488,34 @@ pan:Region rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:maskPath   ; owl:maxCardinality 1 ] .
 
 pan:Pose rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:model       ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate  ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:keypoints   ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:overlayPath ; owl:maxCardinality 1 ] .
 
 pan:Caption rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:text       ; owl:cardinality 1 ] .
 
 pan:Embedding rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:dim        ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:vectorPath ; owl:cardinality 1 ] .
 
 pan:Thumbnail rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:path       ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:width      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:height     ; owl:cardinality 1 ] .
 
 pan:Depth rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty git-lex:id ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:model        ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:depthMapPath ; owl:cardinality 1 ] ,
