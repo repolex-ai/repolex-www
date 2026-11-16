@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.13.0" .
+    owl:versionInfo "0.14.0" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -269,3 +269,10 @@ soul:pursuitId a owl:DatatypeProperty ;
     rdfs:comment "Unique identifier for this pursuit (== filename)." ;
     rdfs:domain soul:Pursuit ;
     rdfs:range xsd:string .
+
+soul:Query a owl:Class ;
+    rdfs:subClassOf git-lex:Query , git-lex:Thing ;
+    git-lex:foldered true ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query in Soul/Query/<id>.md — single-store or federated across stores via Syrinx SERVICE blocks." .
