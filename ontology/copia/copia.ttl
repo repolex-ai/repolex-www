@@ -2,6 +2,7 @@
 @prefix subtexture: <https://repolex.ai/ontology/subtexture/> .
 @prefix soul:  <https://repolex.ai/ontology/soul/> .
 @prefix copia: <https://repolex.ai/ontology/copia/> .
+@prefix pan:   <https://repolex.ai/ontology/pan/> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -11,7 +12,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.41.0" ;
+    owl:versionInfo "0.44.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -258,6 +259,7 @@ copia:Moment a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:seed ;           owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:promptModel ;    owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:renderTimestamp ;owl:maxCardinality 1 ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:renderRequestDate ; owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sessionId ;      owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:sourceLines ;    owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:gitBranch ;      owl:maxCardinality 1 ] ;
@@ -359,6 +361,12 @@ copia:promptModel a owl:DatatypeProperty ;
 copia:renderTimestamp a owl:DatatypeProperty ;
     rdfs:label "render timestamp" ;
     rdfs:comment "When the Moment was rendered." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:dateTime .
+
+copia:renderRequestDate a owl:DatatypeProperty ;
+    rdfs:label "render request date" ;
+    rdfs:comment "When the render request landed in Horae's queue: the moment the picture was asked for. RFC3339 with its zone. Not when the file was saved (pan:mediaCreatedDate) or recorded (pan:createdDate)." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:dateTime .
 
@@ -726,45 +734,18 @@ copia:FamiliarLookNote a owl:Class ;
     git-lex:foldered true ;
     rdfs:label "FamiliarLookNote" ;
     rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:familiarLookNoteId ; owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookMomentId ;       owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookImageId ;        owl:cardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookBeingId ;        owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookTechnicallySound ; owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookFeelsLikeBeing ;   owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookStandout ;         owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookDescription ;      owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookSubstrate ;        owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookTimestamp ;        owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookFilePath ;         owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookTechnicalScore ;   owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookEmotiveScore ;     owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookBeingMatchScore ;  owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookAnatomyReject ;    owl:maxCardinality 1 ] .
-
-copia:familiarLookNoteId a owl:DatatypeProperty ;
-    rdfs:label "familiarLookNoteId" ;
-    rdfs:comment "Unique identifier for this note." ;
-    rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range xsd:string .
-
-copia:lookMomentId a owl:ObjectProperty ;
-    rdfs:label "look moment id" ;
-    rdfs:comment "The Moment this note is about — value is the target's momentId. Separate from lookImageId on purpose: Moment is the intent, image is the pixels." ;
-    rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range copia:Moment .
-
-copia:lookImageId a owl:DatatypeProperty ;
-    rdfs:label "look image id" ;
-    rdfs:comment "Identifier of the pixel artifact viewed — today the sha256 content id." ;
-    rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range xsd:string .
-
-copia:lookBeingId a owl:ObjectProperty ;
-    rdfs:label "look being id" ;
-    rdfs:comment "The canon Being this image is supposed to show — value is the target's beingId. lookBeingMatchScore is judged against it." ;
-    rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range copia:Being .
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookAnatomyReject ;    owl:maxCardinality 1 ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty git-lex:relatedToId ;
+                      owl:onClass pan:Image ; owl:minQualifiedCardinality 1 ] .
 
 copia:lookTechnicallySound a owl:DatatypeProperty ;
     rdfs:label "look: technically sound" ;
@@ -774,7 +755,7 @@ copia:lookTechnicallySound a owl:DatatypeProperty ;
 
 copia:lookFeelsLikeBeing a owl:DatatypeProperty ;
     rdfs:label "look: feels like the being" ;
-    rdfs:comment "Current resonance call: does the figure in this image FEEL like the being it is supposed to show (lookBeingId) — recognition, not category. Only decidable while seeing." ;
+    rdfs:comment "Current resonance call: does the figure in this image FEEL like the Being named in relatedToId — recognition, not category. Only decidable while seeing." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:boolean .
 
@@ -808,12 +789,6 @@ copia:LookScoreValue a rdfs:Datatype ;
     owl:onDatatype xsd:integer ;
     owl:withRestrictions ( [ xsd:minInclusive 1 ] [ xsd:maxInclusive 5 ] ) .
 
-copia:lookFilePath a owl:DatatypeProperty ;
-    rdfs:label "look file path" ;
-    rdfs:comment "Pool-relative path to the image this note is about: YYYY/MM/DD/<stem>.png." ;
-    rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range xsd:string .
-
 copia:lookTechnicalScore a owl:DatatypeProperty ;
     rdfs:label "look: technical score" ;
     rdfs:comment "Craft floor — artifacts, focus, competence in its genre. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
@@ -828,7 +803,7 @@ copia:lookEmotiveScore a owl:DatatypeProperty ;
 
 copia:lookBeingMatchScore a owl:DatatypeProperty ;
     rdfs:label "look: being match score" ;
-    rdfs:comment "Is it her, judged against lookBeingId. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
+    rdfs:comment "Is it her, judged against the Being named in relatedToId. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range copia:LookScoreValue .
 

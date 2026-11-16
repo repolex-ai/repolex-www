@@ -10,7 +10,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.18.2" .
+    owl:versionInfo "0.19.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -23,40 +23,47 @@ git-lex:fileId a owl:ObjectProperty ;
     rdfs:domain git-lex:Thing .
 
 git-lex:Thing a owl:Class ;
+    rdfs:subClassOf subtexture:Thing ;
     rdfs:label "Thing" ;
-    rdfs:comment "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, createdDate, updatedDate, substrate, kitManaged — have this as their domain." .
+    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the eight universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." .
 
 git-lex:id a owl:ObjectProperty ;
+    owl:equivalentProperty subtexture:id ;
     rdfs:label "id" ;
     rdfs:comment "AUTHORED — which Thing this document IS, written <namespace/Class/identifier>. Without it these facts bind to the file path and die on rename." ;
     rdfs:domain git-lex:Thing ;
-    rdfs:range git-lex:Thing .
+    rdfs:range subtexture:Thing .
 
 git-lex:title a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:title ;
     rdfs:label "title" ;
     rdfs:comment "One short name for this Thing — what a listing or a search result shows. Single-valued." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
 
 git-lex:abstract a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:abstract ;
     rdfs:label "abstract" ;
     rdfs:comment "GENERATED — what an agent made of this document. Automation may overwrite it; do not depend on it being current. For a value software reads, use description." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
 
 git-lex:description a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:description ;
     rdfs:label "description" ;
     rdfs:comment "CURATED — a short deliberate summary software may read, so what you write here matters. Exact use varies by class. Single-valued." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
 
 git-lex:createdDate a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:createdDate ;
     rdfs:label "createdDate" ;
     rdfs:comment "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:dateTime .
 
 git-lex:updatedDate a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:updatedDate ;
     rdfs:label "updatedDate" ;
     rdfs:comment "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit." ;
     rdfs:domain git-lex:Thing ;
@@ -87,16 +94,18 @@ git-lex:Skill a owl:Class ;
     rdfs:comment "An executable skill definition with instructions, scripts, or resources projected into agent substrate harnesses. Kit-specific skills (soul:Skill, copia:Skill) subclass this." .
 
 git-lex:cue a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:cue ;
     rdfs:label "cue" ;
     rdfs:comment "WHEN to reach for this Thing — name a moment you will be IN, not a topic; a good cue has a verb in it. Multi-valued — one YAML list item each; do not repeat the key." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
 
 git-lex:relatedToId a owl:ObjectProperty ;
+    owl:equivalentProperty subtexture:relatedToId ;
     rdfs:label "relatedToId" ;
     rdfs:comment "Another Thing this one relates to, any class in any kit, written <namespace/Class/identifier>. Multi-valued — one YAML list item per target; do not repeat the key." ;
     rdfs:domain git-lex:Thing ;
-    rdfs:range git-lex:Thing .
+    rdfs:range subtexture:Thing .
 
 git-lex:Thing rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty git-lex:id          ; owl:cardinality 1 ] ,

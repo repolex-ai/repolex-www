@@ -1,0 +1,81 @@
+@prefix subtexture: <https://repolex.ai/ontology/subtexture/> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix sd:         <http://www.w3.org/ns/sparql-service-description#> .
+
+<https://repolex.ai/ontology/subtexture> a owl:Ontology ;
+    rdfs:label "Subtexture Base Ontology" ;
+    rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, NamedGraph, and the eight universal Thing properties." ;
+    owl:versionInfo "0.3.0" .
+
+subtexture:Thing a owl:Class ;
+    rdfs:label "Thing" ;
+    rdfs:comment "Universal root entity with its own identity and lifetime, independent of any file or store." .
+
+subtexture:id a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:comment "Which Thing this node IS, written <namespace/Class/identifier>; never write a bare token." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range subtexture:Thing .
+
+subtexture:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:comment "One short display name for this Thing. Single-valued — overwrite it, do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
+
+subtexture:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "CURATED — a short deliberate summary software may read. Single-valued — do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
+
+subtexture:abstract a owl:DatatypeProperty ;
+    rdfs:label "abstract" ;
+    rdfs:comment "GENERATED — machine summary automation may overwrite; for a curated summary use description." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
+
+subtexture:cue a owl:DatatypeProperty ;
+    rdfs:label "cue" ;
+    rdfs:comment "WHEN to reach for this Thing — name a moment with a verb, not a topic; do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
+
+subtexture:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "Another Thing this one relates to, written <namespace/Class/identifier>; do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range subtexture:Thing .
+
+subtexture:createdDate a owl:DatatypeProperty ;
+    rdfs:label "createdDate" ;
+    rdfs:comment "When this Thing was first created, ISO-8601 dateTime with offset; do not write a bare date." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:dateTime .
+
+subtexture:updatedDate a owl:DatatypeProperty ;
+    rdfs:label "updatedDate" ;
+    rdfs:comment "When this Thing last changed, ISO-8601 dateTime with offset; maintained by the writer, do not hand-edit." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:dateTime .
+
+subtexture:Set a owl:Class ;
+    rdfs:subClassOf subtexture:Thing ;
+    rdfs:label "Set" ;
+    rdfs:comment "An unordered collection of Things; link members from the member via relatedToId, never order it." .
+
+subtexture:NamedGraph a owl:Class ;
+    rdfs:subClassOf sd:NamedGraph ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "A named graph descriptor resource in a Subtexture store, anchored to W3C sd:NamedGraph." .
+
+subtexture:Thing rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty subtexture:id          ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty subtexture:title       ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty subtexture:description ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty subtexture:abstract    ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty subtexture:createdDate ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty subtexture:updatedDate ; owl:maxCardinality 1 ] .
