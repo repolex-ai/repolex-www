@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
     rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.4.0" .
+    owl:versionInfo "0.5.0" .
 
 subtexture:Thing a owl:Class ;
     rdfs:label "Thing" ;
@@ -70,11 +70,17 @@ subtexture:Set a owl:Class ;
 subtexture:Query a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
     rdfs:label "Query" ;
-    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, zero parameters in v1." .
+    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, optionally parameterized via parameter." .
 
 subtexture:sparql a owl:DatatypeProperty ;
     rdfs:label "sparql" ;
-    rdfs:comment "Executable SPARQL 1.1 query string verbatim, zero parameters; single-valued — do not repeat the key." ;
+    rdfs:comment "Executable SPARQL 1.1 query string with parameters unbound; single-valued — overwrite it, do not repeat the key." ;
+    rdfs:domain subtexture:Query ;
+    rdfs:range xsd:string .
+
+subtexture:parameter a owl:DatatypeProperty ;
+    rdfs:label "parameter" ;
+    rdfs:comment "One query parameter as name[:kind][=default] (kinds: string, integer, decimal, boolean, date, dateTime, iri); multi-valued." ;
     rdfs:domain subtexture:Query ;
     rdfs:range xsd:string .
 
