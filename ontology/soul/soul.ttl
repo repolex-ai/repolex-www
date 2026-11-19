@@ -44,7 +44,7 @@ soul:soulId a owl:DatatypeProperty ;
 
 soul:username a owl:DatatypeProperty ;
     rdfs:label "username" ;
-    rdfs:comment "Canonical lowercase handle (a-z, 0-9, hyphens only, e.g. '4m41th34' or 's3lk13'; no dots or slashes) matching the repo folder; permanent once bound." ;
+    rdfs:comment "Canonical one-word lowercase handle (a-z and 0-9 only, no hyphens, dots, or slashes, e.g. 'alice', 'bob', 'agent1') matching the repo folder." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
