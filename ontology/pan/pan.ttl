@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.31" .
+    owl:versionInfo "0.4.32" .
 
 pan:Node a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -371,7 +371,14 @@ pan:Query a owl:Class ;
 pan:sparql a owl:DatatypeProperty ;
     owl:equivalentProperty subtexture:sparql ;
     rdfs:label "sparql" ;
-    rdfs:comment "The query text, a SPARQL 1.1 read query, as written; Pan's spelling of subtexture:sparql. One value; no parameters." ;
+    rdfs:comment "The query text, a SPARQL 1.1 read query with parameters unbound; Pan's spelling of subtexture:sparql. Single-valued." ;
+    rdfs:domain pan:Query ;
+    rdfs:range xsd:string .
+
+pan:parameter a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:parameter ;
+    rdfs:label "parameter" ;
+    rdfs:comment "One query parameter as name[:kind][=default] (kinds: string, integer, decimal, boolean, date, dateTime, iri); multi-valued." ;
     rdfs:domain pan:Query ;
     rdfs:range xsd:string .
 
