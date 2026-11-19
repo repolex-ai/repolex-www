@@ -8,7 +8,7 @@
     a owl:Ontology ;
     rdfs:label "Ravel ontology" ;
     rdfs:comment "Transcript-graph vocabulary: conversational turns and the reader-annotation layer over them. Graph-only — no authored documents." ;
-    owl:versionInfo "0.8.0" .
+    owl:versionInfo "0.9.0" .
 
 ravel:Turn a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -91,7 +91,42 @@ ravel:relatedToId a owl:ObjectProperty ;
 ravel:NamedGraph a owl:Class ;
     rdfs:subClassOf subtexture:NamedGraph ;
     rdfs:label "NamedGraph" ;
-    rdfs:comment "One named graph in a soul's ravel store, one per transcript plus memory-v1; no node carries this type yet, so match graphs with GRAPH ?g and not by type." .
+    rdfs:comment "A named graph in a soul's ravel store, described in the store's unnamed graph with the graph's own IRI as subject." .
+
+ravel:TranscriptGraph a owl:Class ;
+    rdfs:subClassOf ravel:NamedGraph , subtexture:DefaultGraph ;
+    rdfs:label "TranscriptGraph" ;
+    rdfs:comment "A named graph holding the turns of one conversation transcript, included in the store's default query view." .
+
+ravel:MemoryGraph a owl:Class ;
+    rdfs:subClassOf ravel:NamedGraph , subtexture:DefaultGraph ;
+    rdfs:label "MemoryGraph" ;
+    rdfs:comment "A named graph holding a soul's OptMem memory tree and links to source turns, included in the store's default query view." .
+
+ravel:owner a owl:ObjectProperty ;
+    owl:equivalentProperty subtexture:owner ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this ravel named graph; always permitted access." ;
+    rdfs:domain ravel:NamedGraph ;
+    rdfs:range subtexture:Thing .
+
+ravel:visibility a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:visibility ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this ravel named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+    rdfs:domain ravel:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue .
+
+ravel:readableBy a owl:ObjectProperty ;
+    owl:equivalentProperty subtexture:readableBy ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this ravel named graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain ravel:NamedGraph ;
+    rdfs:range subtexture:Thing .
+
+ravel:NamedGraph rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ravel:owner      ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty ravel:visibility ; owl:maxCardinality 1 ] .
 
 ravel:detectionType a owl:DatatypeProperty ;
     rdfs:label "detectionType" ;

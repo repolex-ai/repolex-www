@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.30" .
+    owl:versionInfo "0.4.31" .
 
 pan:Node a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -15,9 +15,30 @@ pan:Node a owl:Class ;
     rdfs:comment "Abstract root entity for the Pan media store; sits under subtexture:Thing." .
 
 pan:NamedGraph a owl:Class ;
-    rdfs:subClassOf subtexture:NamedGraph ;
+    rdfs:subClassOf subtexture:NamedGraph , subtexture:DefaultGraph ;
     rdfs:label "NamedGraph" ;
-    rdfs:comment "The named graph every Pan fact is written into: <pan/NamedGraph/pan>, the same in every store. Written by pand; never authored." .
+    rdfs:comment "The named graph every Pan fact is written into (`<pan/NamedGraph/pan>`), described in the store's unnamed graph and included in the default query view. Written by pand; never authored." .
+
+pan:owner a owl:ObjectProperty ;
+    owl:equivalentProperty subtexture:owner ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this Pan named graph; always permitted access." ;
+    rdfs:domain pan:NamedGraph ;
+    rdfs:range subtexture:Thing .
+
+pan:visibility a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:visibility ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this Pan named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+    rdfs:domain pan:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue .
+
+pan:readableBy a owl:ObjectProperty ;
+    owl:equivalentProperty subtexture:readableBy ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this Pan named graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain pan:NamedGraph ;
+    rdfs:range subtexture:Thing .
 
 pan:Store a owl:Class ;
     rdfs:subClassOf pan:Node ;
@@ -829,3 +850,7 @@ pan:Label rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:descriptor   ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:score        ; owl:cardinality 1 ] .
+
+pan:NamedGraph rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty pan:owner      ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:visibility ; owl:maxCardinality 1 ] .

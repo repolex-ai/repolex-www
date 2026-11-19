@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
     rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.5.0" .
+    owl:versionInfo "0.6.0" .
 
 subtexture:Thing a owl:Class ;
     rdfs:label "Thing" ;
@@ -87,7 +87,38 @@ subtexture:parameter a owl:DatatypeProperty ;
 subtexture:NamedGraph a owl:Class ;
     rdfs:subClassOf sd:NamedGraph ;
     rdfs:label "NamedGraph" ;
-    rdfs:comment "A named graph descriptor resource in a Subtexture store, anchored to W3C sd:NamedGraph." .
+    rdfs:comment "A named graph descriptor in a Subtexture Oxigraph store's unnamed graph; its subject IRI IS the named graph IRI." .
+
+subtexture:OntologyGraph a owl:Class ;
+    rdfs:subClassOf subtexture:NamedGraph ;
+    rdfs:label "Ontology graph" ;
+    rdfs:comment "A named graph holding T-box ontology statements rather than A-box store data; query rewriters read it as written." .
+
+subtexture:DefaultGraph a owl:Class ;
+    rdfs:subClassOf subtexture:NamedGraph ;
+    rdfs:label "Default graph" ;
+    rdfs:comment "A named graph included in the store's default view for queries with no GRAPH clause." .
+
+subtexture:VisibilityValue a rdfs:Datatype ;
+    owl:oneOf ("private" "shared" "public") .
+
+subtexture:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this named graph; always permitted access." ;
+    rdfs:domain subtexture:NamedGraph ;
+    rdfs:range subtexture:Thing .
+
+subtexture:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+    rdfs:domain subtexture:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue .
+
+subtexture:readableBy a owl:ObjectProperty ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this named graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain subtexture:NamedGraph ;
+    rdfs:range subtexture:Thing .
 
 subtexture:Thing rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty subtexture:id          ; owl:maxCardinality 1 ] ,
@@ -102,3 +133,7 @@ subtexture:Set rdfs:subClassOf
 
 subtexture:Query rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty subtexture:sparql ; owl:maxCardinality 1 ] .
+
+subtexture:NamedGraph rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty subtexture:owner      ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty subtexture:visibility ; owl:maxCardinality 1 ] .
