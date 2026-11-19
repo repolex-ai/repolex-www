@@ -8,7 +8,7 @@
     a owl:Ontology ;
     rdfs:label "Ravel ontology" ;
     rdfs:comment "Transcript-graph vocabulary: conversational turns and the reader-annotation layer over them. Graph-only — no authored documents." ;
-    owl:versionInfo "0.7.0" .
+    owl:versionInfo "0.8.0" .
 
 ravel:Turn a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -54,6 +54,30 @@ ravel:model a owl:DatatypeProperty ;
 ravel:modelSetting a owl:DatatypeProperty ;
     rdfs:label "modelSetting" ;
     rdfs:comment "The model setting in force for this turn, as the harness last announced it in this conversation (Antigravity's Model Selection notices, e.g. 'Gemini 4 Argon (Medium)'). A setting, not a report of what ran: a change made outside the conversation is not seen." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:claimedSender a owl:DatatypeProperty ;
+    rdfs:label "claimedSender" ;
+    rdfs:comment "The herdr name the sender of this turn gave for itself on the turn's herdr sender line. A claim, not proof; absent when the line gave none." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:claimedSenderPane a owl:DatatypeProperty ;
+    rdfs:label "claimedSenderPane" ;
+    rdfs:comment "The herdr pane id the sender of this turn gave for itself (e.g. 'w9:p1'). A claim, not proof." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:claimedSenderSession a owl:DatatypeProperty ;
+    rdfs:label "claimedSenderSession" ;
+    rdfs:comment "The harness session id the sender of this turn gave for itself: the id its own transcript is filed under. A claim, not proof." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:claimedSenderSoul a owl:DatatypeProperty ;
+    rdfs:label "claimedSenderSoul" ;
+    rdfs:comment "The first commit, all 40 characters, the sender of this turn gave as its soul. A claim, not proof; written only when it is exactly 40 hex characters." ;
     rdfs:domain ravel:Turn ;
     rdfs:range xsd:string .
 

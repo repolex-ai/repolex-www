@@ -12,7 +12,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.45.1" ;
+    owl:versionInfo "0.46.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -691,12 +691,35 @@ copia:dive-streamline a copia:Pose ; rdfs:label "dive-streamline" ;
 
 copia:Action a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
     rdfs:label "Action" ;
-    rdfs:comment "A named activity the subject is doing (lying, sitting, posing, dancing) — the SUBJECT cluster's verb axis and the spine of the subject model. Each Action curates its fitting poses via suggestsPose (many-to-many). Searchable. Kit vocab; soul individuals when wanted." .
+    rdfs:comment "One named thing a subject does: an activity a still shows (lying, posing) or a motion a clip carries (walking away, a slow dance). Plain words in actionDescription; the wording that works for one model family in actionPrompt. Each Action curates its fitting poses via suggestsPose. Kit vocabulary, and soul documents in Copia/Action/." ;
+    git-lex:authoringGuidance """
+## Starts from
+The position and the view the first frame must already be in. Say here if the Action needs clothes or an object.
+
+## Per model
+For each model family named in actionPrompt: what was learned making it work, dated. For a clip, the length in seconds.
+
+## Tried
+Where it has been used and how it was rated, newest first.
+""" .
+
+copia:actionDescription a owl:DatatypeProperty ;
+    rdfs:label "action description" ;
+    rdfs:comment "What she does, in plain words any model could take: ONE activity or motion. Model-tuned wording goes in actionPrompt." ;
+    rdfs:domain copia:Action ;
+    rdfs:range xsd:string .
+
+copia:actionPrompt a owl:DatatypeProperty ;
+    rdfs:label "action prompt" ;
+    rdfs:comment "Wording that works for ONE model family, quoted: \"LTX: she walks away\". One list item per family; do not repeat the key." ;
+    rdfs:domain copia:Action ;
+    rdfs:range xsd:string .
 
 copia:suggestsPose a owl:ObjectProperty ;
     rdfs:label "suggests pose" ;
-    rdfs:comment "A specific Pose that fits this Action — the curated short-list handed to Qwen when this action is set (the action->pose 'expansion'). Many-to-many; repeat per pose. Owned by the Action; the Pose stays context-free. A SUGGESTION not a constraint (explicit steer / Qwen can pick any pose)." ;
+    rdfs:comment "A Pose that fits this Action, as a bare id (supine). One list item per pose; do not repeat the key." ;
     rdfs:domain copia:Action ;
     rdfs:range copia:Pose .
 
@@ -1011,7 +1034,8 @@ Name the Brief this list was fired from in `relatedToId`, angle-bracket form:
 <copia/Brief/identifier>. There is no relatedToBriefId any more.
 
 ## The lines
-A numbered markdown list, one prompt per line, in the order fired. The list number is the shot number - it is how a frame that went wrong is traced back to the line that made it.
+One prompt per line, in the order fired, and nothing else: no numbering, no bullets, no code fence. The firing tool sends every non-blank line under this heading exactly as written. The shot number is the line's position.
+For a video list each line is `<pan image id> <seconds>s <action id>: <the clip paragraph>`, and each Action is also named in `relatedToId`.
 
 ## Notes
 Anything about this firing - what departed from the brief, and why.
@@ -1023,6 +1047,15 @@ Anything about this firing - what departed from the brief, and why.
     owl:qualifiedCardinality 1
     ]
     .
+
+copia:MediumValue a rdfs:Datatype ;
+    owl:oneOf ( "image" "video" ) .
+
+copia:shotlistMedium a owl:DatatypeProperty ;
+    rdfs:label "shotlist medium" ;
+    rdfs:comment "One of: image, video. What the lines make. Leave it out for an image list. A list of clip lines MUST say video, or its lines are sent as picture prompts." ;
+    rdfs:domain copia:Shotlist ;
+    rdfs:range copia:MediumValue .
 
 copia:Query a owl:Class ;
     rdfs:subClassOf git-lex:Query , git-lex:Thing ;
