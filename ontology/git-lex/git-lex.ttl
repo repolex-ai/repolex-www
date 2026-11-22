@@ -10,7 +10,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.22.0" .
+    owl:versionInfo "0.23.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -90,8 +90,30 @@ git-lex:Note a owl:Class ;
 git-lex:Skill a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
+    git-lex:authoringGuidance "State when to activate this skill and what inputs or steps it runs; reference companion scripts/ or references/ paths when used." ;
     rdfs:label "Skill" ;
     rdfs:comment "An executable skill definition with instructions, scripts, or resources projected into agent substrate harnesses. Kit-specific skills (soul:Skill, copia:Skill) subclass this." .
+
+git-lex:SkillInvocabilityValue a rdfs:Datatype ;
+    owl:oneOf ( "user" "agent" "both" ) .
+
+git-lex:invocability a owl:DatatypeProperty ;
+    rdfs:label "invocability" ;
+    rdfs:comment "One of: user, agent, both. Who can invoke this skill ('user' slash command only, 'agent' auto-triggered only, or 'both', the default)." ;
+    rdfs:domain git-lex:Skill ;
+    rdfs:range git-lex:SkillInvocabilityValue .
+
+git-lex:allowedTools a owl:DatatypeProperty ;
+    rdfs:label "allowedTools" ;
+    rdfs:comment "Space-separated tool names this skill may run without confirmation (e.g. 'Read Glob Grep Bash'); single string, not a YAML list." ;
+    rdfs:domain git-lex:Skill ;
+    rdfs:range xsd:string .
+
+git-lex:argumentHint a owl:DatatypeProperty ;
+    rdfs:label "argumentHint" ;
+    rdfs:comment "Short usage hint shown beside the slash command during autocomplete (e.g. '[read|write|status]')." ;
+    rdfs:domain git-lex:Skill ;
+    rdfs:range xsd:string .
 
 git-lex:Query a owl:Class ;
     rdfs:subClassOf subtexture:Query , git-lex:Thing ;
@@ -137,6 +159,11 @@ git-lex:Thing rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty git-lex:updatedDate ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty git-lex:substrate   ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty git-lex:kitManaged  ; owl:maxCardinality 1 ] .
+
+git-lex:Skill rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty git-lex:invocability ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:allowedTools ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:argumentHint ; owl:maxCardinality 1 ] .
 
 git-lex:Query rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty git-lex:sparql ; owl:maxCardinality 1 ] .

@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.15.1" .
+    owl:versionInfo "0.16.0" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -18,9 +18,6 @@ soul:CategoryValue a rdfs:Datatype ;
 
 soul:ExplorationStatusValue a rdfs:Datatype ;
     owl:oneOf ("exploring" "active" "paused" "concluded") .
-
-soul:SkillInvocabilityValue a rdfs:Datatype ;
-    owl:oneOf ("user" "agent" "both") .
 
 soul:Soul a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
@@ -223,50 +220,11 @@ soul:relatedTo a owl:ObjectProperty ;
     rdfs:comment "Other documents this document references. Domain left open so any doc-type may relate." .
 
 soul:Skill a owl:Class ;
-    rdfs:subClassOf git-lex:Skill ;
+    rdfs:subClassOf git-lex:Skill , git-lex:Thing ;
     git-lex:foldered true ;
+    git-lex:authoringGuidance "State when to activate this skill and what inputs or steps it runs; reference companion scripts/ or references/ paths when used." ;
     rdfs:label "Skill" ;
-    rdfs:comment "A capability the agent has — a tool, technique, or area of competence." ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty soul:skillId ;
-        owl:minCardinality 1
-    ] ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty soul:skillDescription ;
-        owl:minCardinality 1
-    ] .
-
-soul:skillId a owl:DatatypeProperty ;
-    rdfs:label "skillId" ;
-    rdfs:comment "Unique identifier for this skill." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
-
-soul:skillDescription a owl:DatatypeProperty ;
-    rdfs:label "description" ;
-    rdfs:comment "What this skill does and when to use it." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
-
-soul:skillInvocability a owl:DatatypeProperty ;
-    rdfs:label "invocability" ;
-    rdfs:comment "Who can invoke this skill: 'user' (slash command), 'agent' (auto-triggered), 'both'." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range soul:SkillInvocabilityValue .
-
-soul:skillAllowedTools a owl:DatatypeProperty ;
-    rdfs:label "allowedTools" ;
-    rdfs:comment "Space-separated list of tools the skill may use without confirmation." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
-
-soul:skillArgumentHint a owl:DatatypeProperty ;
-    rdfs:label "argumentHint" ;
-    rdfs:comment "Hint shown during autocomplete (e.g. '[read|write|status]')." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
+    rdfs:comment "A capability the agent has — an executable workflow, technique, or area of competence in Soul/Skill/<id>.md." .
 
 soul:Pursuit a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
