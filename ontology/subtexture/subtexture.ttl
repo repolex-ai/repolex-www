@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
     rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.6.0" .
+    owl:versionInfo "0.7.0" .
 
 subtexture:Thing a owl:Class ;
     rdfs:label "Thing" ;
@@ -61,6 +61,12 @@ subtexture:updatedDate a owl:DatatypeProperty ;
     rdfs:comment "When this Thing last changed, ISO-8601 dateTime with offset; maintained by the writer, do not hand-edit." ;
     rdfs:domain subtexture:Thing ;
     rdfs:range xsd:dateTime .
+
+subtexture:author a owl:DatatypeProperty ;
+    rdfs:label "author" ;
+    rdfs:comment "Who authored this: '{username}-on-{substrate}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
 
 subtexture:Set a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;

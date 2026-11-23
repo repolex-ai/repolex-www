@@ -10,7 +10,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.23.0" .
+    owl:versionInfo "0.24.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -25,7 +25,7 @@ git-lex:fileId a owl:ObjectProperty ;
 git-lex:Thing a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
     rdfs:label "Thing" ;
-    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the eight universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." .
+    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the nine universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." .
 
 git-lex:id a owl:ObjectProperty ;
     owl:equivalentProperty subtexture:id ;
@@ -68,6 +68,13 @@ git-lex:updatedDate a owl:DatatypeProperty ;
     rdfs:comment "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:dateTime .
+
+git-lex:author a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:author ;
+    rdfs:label "author" ;
+    rdfs:comment "Who authored this: '{username}-on-{substrate}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
 
 git-lex:kitManaged a owl:DatatypeProperty ;
     rdfs:label "kitManaged" ;

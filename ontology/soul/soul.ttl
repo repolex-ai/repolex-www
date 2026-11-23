@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.16.0" .
+    owl:versionInfo "0.16.1" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -82,12 +82,6 @@ soul:Foundation a owl:Class ;
 soul:foundationId a owl:DatatypeProperty ;
     rdfs:label "foundation id" ;
     rdfs:comment "Identifier for FOUNDATION.md (typically 'foundation'); its RDF id is `<soul/Foundation/{foundationId}>`." ;
-    rdfs:domain soul:Foundation ;
-    rdfs:range xsd:string .
-
-soul:author a owl:DatatypeProperty ;
-    rdfs:label "author" ;
-    rdfs:comment "The author / creator who drafted this foundation statement." ;
     rdfs:domain soul:Foundation ;
     rdfs:range xsd:string .
 
