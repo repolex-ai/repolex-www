@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.32" .
+    owl:versionInfo "0.4.33" .
 
 pan:Node a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -544,8 +544,8 @@ pan:relatedToId a owl:ObjectProperty ;
     rdfs:comment "A Thing this one relates to, written <ns/Class/id>: on media, its Moment, its set, the image it was made from; on a set, its one query. Pan's spelling of subtexture:relatedToId. Never the bare token." ;
     rdfs:domain pan:Node ; rdfs:range subtexture:Thing .
 
-pan:model a owl:DatatypeProperty ;
-    rdfs:label "model" ;
+pan:enrichmentModel a owl:DatatypeProperty ;
+    rdfs:label "enrichment model" ;
     rdfs:comment "The model that produced this record, as configured for the endpoint that ran. Data, not identity." ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:string .
@@ -764,7 +764,7 @@ pan:Instance rdfs:subClassOf
 
 pan:Enrichment rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:path       ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:modelReplyPath  ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:modelRevision   ; owl:maxCardinality 1 ] ,
@@ -779,7 +779,7 @@ pan:RegionData rdfs:subClassOf
 
 pan:Region rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:descriptor ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:polygon    ; owl:maxCardinality 1 ] ,
@@ -789,21 +789,21 @@ pan:Region rdfs:subClassOf
 
 pan:Pose rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model       ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel       ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate  ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:keypoints   ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:overlayPath ; owl:maxCardinality 1 ] .
 
 pan:Caption rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:modelPromptPath ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:text       ; owl:cardinality 1 ] .
 
 pan:Embedding rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model      ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel      ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:dim        ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:vectorPath ; owl:cardinality 1 ] .
@@ -817,7 +817,7 @@ pan:Thumbnail rdfs:subClassOf
 
 pan:Depth rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model        ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel        ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:depthMapPath ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:depthMin     ; owl:cardinality 1 ] ,
@@ -827,7 +827,7 @@ pan:Depth rdfs:subClassOf
 
 pan:Face rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model        ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel        ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:bbox         ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:score        ; owl:cardinality 1 ] ,
@@ -838,14 +838,14 @@ pan:Face rdfs:subClassOf
 
 pan:Aesthetics rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model          ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel          ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate   ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:aestheticScore ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:isUtility      ; owl:maxCardinality 1 ] .
 
 pan:TextLine rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model        ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel        ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:text         ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:score        ; owl:maxCardinality 1 ] ,
@@ -853,7 +853,7 @@ pan:TextLine rdfs:subClassOf
 
 pan:Label rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty pan:model        ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:enrichmentModel        ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:producedDate ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:descriptor   ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:score        ; owl:cardinality 1 ] .
