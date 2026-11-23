@@ -8,7 +8,7 @@
     a owl:Ontology ;
     rdfs:label "Ravel ontology" ;
     rdfs:comment "Transcript-graph vocabulary: conversational turns and the reader-annotation layer over them. Graph-only — no authored documents." ;
-    owl:versionInfo "0.9.2" .
+    owl:versionInfo "0.10.0" .
 
 ravel:Turn a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -45,11 +45,12 @@ ravel:text a owl:DatatypeProperty ;
     rdfs:domain ravel:Turn ;
     rdfs:range xsd:string .
 
-ravel:model a owl:DatatypeProperty ;
-    rdfs:label "model" ;
-    rdfs:comment "The model that answered this turn, as the record itself reports it (Claude Code: the API's own message.model, e.g. 'claude-opus-5-5'). Absent when the record names none: human turns, harness-written replies, the Claude desktop export." ;
+ravel:author a owl:DatatypeProperty ;
+    rdfs:label "author" ;
+    rdfs:comment "Who wrote this turn: '{username}-on-{model}' for a reply whose record names the model that ran (e.g. 'agent1-on-model-a', 'agent2-on-model-b'), the bare '{username}' when it names none, and always bare for a person ('alice'). On a herdr message it is the user the sender line names, which is that sender's word and not proof. Absent when the record names no one: tool output, harness notices, a subagent's prompt. A model is never guessed. Usernames hold no dash, so the first '-on-' ends the username. Multi-valued." ;
     rdfs:domain ravel:Turn ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:author .
 
 ravel:modelSetting a owl:DatatypeProperty ;
     rdfs:label "modelSetting" ;
