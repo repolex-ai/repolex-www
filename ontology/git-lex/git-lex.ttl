@@ -10,7 +10,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.24.0" .
+    owl:versionInfo "0.25.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -25,7 +25,7 @@ git-lex:fileId a owl:ObjectProperty ;
 git-lex:Thing a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
     rdfs:label "Thing" ;
-    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the nine universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." .
+    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the nine universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `kitManaged`)." .
 
 git-lex:id a owl:ObjectProperty ;
     owl:equivalentProperty subtexture:id ;
@@ -58,14 +58,14 @@ git-lex:description a owl:DatatypeProperty ;
 git-lex:createdDate a owl:DatatypeProperty ;
     owl:equivalentProperty subtexture:createdDate ;
     rdfs:label "createdDate" ;
-    rdfs:comment "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit." ;
+    rdfs:comment "DERIVED at sync into NamedGraph/now from git commit history — when this document was first committed; never authored in frontmatter." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:dateTime .
 
 git-lex:updatedDate a owl:DatatypeProperty ;
     owl:equivalentProperty subtexture:updatedDate ;
     rdfs:label "updatedDate" ;
-    rdfs:comment "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit." ;
+    rdfs:comment "DERIVED at sync into NamedGraph/now from git commit history — when this document last changed (mechanical commits skipped); never authored in frontmatter." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:dateTime .
 
@@ -81,12 +81,6 @@ git-lex:kitManaged a owl:DatatypeProperty ;
     rdfs:comment "True only in a file a KIT ships. git-lex may overwrite or delete it without asking — never add this to a document you wrote." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:boolean .
-
-git-lex:substrate a owl:DatatypeProperty ;
-    rdfs:label "substrate" ;
-    rdfs:comment "The model that last saved this document, as its exact id (claude-fable-5). Maintained by git-lex on save — do not hand-edit or guess it." ;
-    rdfs:domain git-lex:Thing ;
-    rdfs:range xsd:string .
 
 git-lex:Note a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
@@ -164,7 +158,6 @@ git-lex:Thing rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty git-lex:description ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty git-lex:createdDate ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty git-lex:updatedDate ; owl:maxCardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty git-lex:substrate   ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty git-lex:kitManaged  ; owl:maxCardinality 1 ] .
 
 git-lex:Skill rdfs:subClassOf
