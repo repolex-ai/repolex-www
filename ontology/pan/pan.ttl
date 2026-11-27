@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.33" .
+    owl:versionInfo "0.4.34" .
 
 pan:Node a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -372,6 +372,13 @@ pan:sparql a owl:DatatypeProperty ;
     owl:equivalentProperty subtexture:sparql ;
     rdfs:label "sparql" ;
     rdfs:comment "The query text, a SPARQL 1.1 read query with parameters unbound; Pan's spelling of subtexture:sparql. Single-valued." ;
+    rdfs:domain pan:Query ;
+    rdfs:range xsd:string .
+
+pan:service a owl:DatatypeProperty ;
+    owl:equivalentProperty subtexture:service ;
+    rdfs:label "service" ;
+    rdfs:comment "Required. Which service runs this query (git-lex, pan, ravel, horae, punctum, or syrinx for federated SERVICE queries); Pan's spelling of subtexture:service." ;
     rdfs:domain pan:Query ;
     rdfs:range xsd:string .
 
@@ -748,6 +755,7 @@ pan:MediaSet rdfs:subClassOf
 pan:Query rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty pan:id ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:sparql ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty pan:service ; owl:cardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:createdDate ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:updatedDate ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty pan:title ; owl:maxCardinality 1 ] ,

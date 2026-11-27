@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
     rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.7.0" .
+    owl:versionInfo "0.8.0" .
 
 subtexture:Thing a owl:Class ;
     rdfs:label "Thing" ;
@@ -76,7 +76,13 @@ subtexture:Set a owl:Class ;
 subtexture:Query a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
     rdfs:label "Query" ;
-    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, optionally parameterized via parameter." .
+    rdfs:comment "A saved read-only SPARQL 1.1 query naming its target service (single-store or syrinx federated via SERVICE blocks), optionally parameterized via parameter." .
+
+subtexture:service a owl:DatatypeProperty ;
+    rdfs:label "service" ;
+    rdfs:comment "Target service that runs this Query: one of git-lex, pan, ravel, horae, punctum, or syrinx (for cross-store SERVICE queries); required, single-valued." ;
+    rdfs:domain subtexture:Query ;
+    rdfs:range xsd:string .
 
 subtexture:sparql a owl:DatatypeProperty ;
     rdfs:label "sparql" ;
@@ -138,7 +144,8 @@ subtexture:Set rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty subtexture:relatedToId ; owl:onClass subtexture:Query ; owl:maxQualifiedCardinality 1 ] .
 
 subtexture:Query rdfs:subClassOf
-    [ a owl:Restriction ; owl:onProperty subtexture:sparql ; owl:maxCardinality 1 ] .
+    [ a owl:Restriction ; owl:onProperty subtexture:service ; owl:cardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty subtexture:sparql  ; owl:maxCardinality 1 ] .
 
 subtexture:NamedGraph rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty subtexture:owner      ; owl:maxCardinality 1 ] ,
