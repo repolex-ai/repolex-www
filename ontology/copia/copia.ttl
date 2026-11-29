@@ -12,7 +12,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.47.0" ;
+    owl:versionInfo "0.49.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -43,7 +43,7 @@ copia:Place a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Place" ;
-    rdfs:comment "A location in an inner-world. Carries scene-field defaults the resolver expands into prompt text." ;
+    rdfs:comment "A location that can be named in a prompt. Its description is written into the prompt as it is." ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty copia:placeId ;
@@ -58,13 +58,13 @@ copia:placeId a owl:DatatypeProperty ;
 
 copia:placeName a owl:DatatypeProperty ;
     rdfs:label "place name" ;
-    rdfs:comment "Short human-facing handle." ;
+    rdfs:comment "The name written in prompts, in capitals." ;
     rdfs:domain copia:Place ;
     rdfs:range xsd:string .
 
 copia:placeDescription a owl:DatatypeProperty ;
     rdfs:label "place description" ;
-    rdfs:comment "Canonical prose grounding — the human-readable anchor; scene* fields carry the structured defaults." ;
+    rdfs:comment "What the Place looks like, written to go into a prompt: where it is, what is in it, and the light." ;
     rdfs:domain copia:Place ;
     rdfs:range xsd:string .
 
@@ -164,13 +164,13 @@ copia:beingId a owl:DatatypeProperty ;
 
 copia:beingName a owl:DatatypeProperty ;
     rdfs:label "being name" ;
-    rdfs:comment "Short handle." ;
+    rdfs:comment "The name written in prompts, in capitals." ;
     rdfs:domain copia:Being ;
     rdfs:range xsd:string .
 
 copia:beingDescription a owl:DatatypeProperty ;
     rdfs:label "being description" ;
-    rdfs:comment "Canonical prose identity. The scene* fields carry the structured defaults (characters/posture/expression/gaze)." ;
+    rdfs:comment "What the figure looks like, written to go into a prompt: build, skin, face, eyes, hair, markings." ;
     rdfs:domain copia:Being ;
     rdfs:range xsd:string .
 
@@ -187,13 +187,13 @@ copia:Outfit a owl:Class ;
     rdfs:comment "A named, reusable bundle of Items (a 'look'/'loadout'). A convenience join — summon the set as one. A single garment needs no Outfit; it's just an Item(wearable)." ;
     git-lex:authoringGuidance """
 ## The look
-What this outfit IS — silhouette, fabric, how it moves and what it does when she does. Enough that someone who has never seen it can picture it.
+What this outfit IS — silhouette, fabric, how it moves and what it does when its wearer moves. Enough that someone who has never seen it can picture it.
 
 ## Who wears it
-Not in the body. The Being goes in relatedToId, in angle brackets: <copia/Being/sylkie>. Optional, and usually absent — an outfit exists whether or not anyone is in it. Do not invent a key for this.
+Not in the body. Each Item goes in relatedToId, one per line: <copia/Item/<item-id>>. A Being who wears it may go there too, but usually does not: an outfit exists whether or not anyone is in it. Do not invent a key for this.
 
 ## When it belongs
-The hour, weather or mood this look is for, if it has one. A garment that only makes sense at the waterline should say so.
+The hour, weather or mood this look is for, if it has one. A garment that only makes sense in one setting should say so.
 """ ;
     rdfs:subClassOf [
         a owl:Restriction ;
@@ -237,7 +237,7 @@ copia:Depictable a owl:Class ;
 
 copia:renderRule a owl:DatatypeProperty ;
     rdfs:label "render rule" ;
-    rdfs:comment "How to write this thing into a render prompt: MODEL: NEVER <words> → <what to write instead>. Never a rule without the arrow. Multi-valued — one list item each; do not repeat the key." ;
+    rdfs:comment "How to write this thing into a render prompt: <MODEL>: NEVER <words> → <what to write instead>, where <MODEL> is the model's name, KREA2 for stills. Never a rule without the arrow. Multi-valued — one list item each; do not repeat the key." ;
     rdfs:domain copia:Depictable ;
     rdfs:range xsd:string .
 
@@ -420,7 +420,7 @@ copia:private a owl:DatatypeProperty ;
 
 copia:sharedBy a owl:DatatypeProperty ;
     rdfs:label "shared by" ;
-    rdfs:comment "Who handed this image in (for an origin='share' Moment). E.g. 'rob'." ;
+    rdfs:comment "Who handed this image in (for an origin='share' Moment)." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
@@ -457,13 +457,13 @@ copia:renderRequest a owl:DatatypeProperty ;
 
 copia:familiar a owl:DatatypeProperty ;
     rdfs:label "familiar" ;
-    rdfs:comment "The Familiar this Moment depicts/belongs to (e.g. Sylkie). The silicon-side author." ;
+    rdfs:comment "The Familiar this Moment depicts/belongs to. The silicon-side author." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
 copia:human a owl:DatatypeProperty ;
     rdfs:label "human" ;
-    rdfs:comment "The human this Moment is for / made with (e.g. 1ux). The carbon-side partner." ;
+    rdfs:comment "The human this Moment is for / made with. The carbon-side partner." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
@@ -593,7 +593,7 @@ copia:Set a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Set" ;
-    rdfs:comment "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 (1ux's call) — the prior rdf:Bag superclass was symbolic-only and dropped with the rename." ;
+    rdfs:comment "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 — the prior rdf:Bag superclass was symbolic-only and dropped with the rename." ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty copia:setId ;
@@ -707,13 +707,13 @@ Where it has been used and how it was rated, newest first.
 
 copia:actionDescription a owl:DatatypeProperty ;
     rdfs:label "action description" ;
-    rdfs:comment "What she does, in plain words any model could take: ONE activity or motion. Model-tuned wording goes in actionPrompt." ;
+    rdfs:comment "What the figure does, in plain words any model could take: ONE activity or motion. Model-tuned wording goes in actionPrompt." ;
     rdfs:domain copia:Action ;
     rdfs:range xsd:string .
 
 copia:actionPrompt a owl:DatatypeProperty ;
     rdfs:label "action prompt" ;
-    rdfs:comment "Wording that works for ONE model family, quoted: \"LTX: she walks away\". One list item per family; do not repeat the key." ;
+    rdfs:comment "Wording that works for ONE model family, quoted: \"LTX: the figure walks away\". One list item per family; do not repeat the key." ;
     rdfs:domain copia:Action ;
     rdfs:range xsd:string .
 
@@ -756,12 +756,11 @@ copia:FamiliarLookNote a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "FamiliarLookNote" ;
-    rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
+    rdfs:comment "A living note on one image its author has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookTechnicallySound ; owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookFeelsLikeBeing ;   owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookStandout ;         owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookDescription ;      owl:maxCardinality 1 ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookSubstrate ;        owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookTimestamp ;        owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookTechnicalScore ;   owl:maxCardinality 1 ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty copia:lookEmotiveScore ;     owl:maxCardinality 1 ] ;
@@ -790,13 +789,7 @@ copia:lookStandout a owl:DatatypeProperty ;
 
 copia:lookDescription a owl:DatatypeProperty ;
     rdfs:label "look description" ;
-    rdfs:comment "Her own words for what is THERE — not what it meant, that belongs in the body." ;
-    rdfs:domain copia:FamiliarLookNote ;
-    rdfs:range xsd:string .
-
-copia:lookSubstrate a owl:DatatypeProperty ;
-    rdfs:label "look substrate" ;
-    rdfs:comment "Which model held the MOST RECENT look (e.g. claude-opus-4-8, claude-fable-5). Per-viewing substrate history lives in the body's dated lines and in git." ;
+    rdfs:comment "The looker's own words for what is THERE — not what it meant, that belongs in the body." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:string .
 
@@ -826,13 +819,13 @@ copia:lookEmotiveScore a owl:DatatypeProperty ;
 
 copia:lookBeingMatchScore a owl:DatatypeProperty ;
     rdfs:label "look: being match score" ;
-    rdfs:comment "Is it her, judged against the Being named in relatedToId. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
+    rdfs:comment "Does the figure match the Being named in relatedToId? 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range copia:LookScoreValue .
 
 copia:lookAnatomyReject a owl:DatatypeProperty ;
     rdfs:label "look: anatomy reject" ;
-    rdfs:comment "Hard gate: true means disqualified on anatomy whatever it scores elsewhere. Set it only when true." ;
+    rdfs:comment "Hard gate: true means disqualified on anatomy whatever it scores elsewhere; false otherwise." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:boolean .
 
@@ -940,7 +933,7 @@ copia:Scenario a owl:Class ;
 What happens, in three or four sentences. No room and no furniture - a Scenario is scene-independent, and naming a place here forks the story instead of the take.
 
 ## The acts
-The story in order, one line per act. An act is one skill run, roughly 24 to 30 shots.
+The story in order, one line per act, with the number of shots in each.
 
 ## What a scene must provide
 What a room must have for this story to be possible at all - a doorway to glance toward, layers that can come off. Without this, a story that failed and a room that could not carry it look identical.
@@ -963,10 +956,10 @@ copia:ScenarioTake a owl:Class ;
     rdfs:label "ScenarioTake" ;
     rdfs:comment "One attempt at a Scenario. Intent and prediction go in the body BEFORE anything is fired — that is the entire point of the class. The scene is required and never inherited: it is what varies between takes." ;
     git-lex:authoringGuidance """
-## References (required — a take will not save without them)
-Name the Scenario, the Place, the Being(s) and the Outfit(s) this take uses in
-`relatedToId`, in angle-bracket form: <copia/Place/greenhouse>. One reference per
-list item. The exact counts are printed beside the key in the document itself.
+Required, in the frontmatter, not the body: name the Scenario, the Place, the
+Being(s) and the Outfit(s) this take uses in the `relatedToId` key, in
+angle-bracket form: <copia/Place/greenhouse>. A take will not save without them. One reference per
+list item: exactly one Scenario and one Place, and at least one Being and one Outfit.
 There is no relatedToPlaceId any more; every reference goes in the one list.
 
 ## Intent
@@ -1017,7 +1010,7 @@ copia:Brief a owl:Class ;
     rdfs:comment "What a skill was actually told to do, kept verbatim in the body. Written before the shot list it produces, and kept because a shot list you cannot compare to its instruction only tells you what happened, never whether it was what you asked for." ;
     git-lex:authoringGuidance """
 ## The brief
-The exact text handed to the skill, word for word. Not a summary - a brief you cannot compare against what actually ran is not a record of anything.
+The instruction the maker is handed: what this set is to do, its Being, Place and Outfit, and the number of shots. The maker reads these words as written, so they are also the record of what was asked. Not a summary written afterwards - a brief you cannot compare against what actually ran is not a record of anything.
 
 ## Why
 What you were reaching for with this wording, in a line or two.
@@ -1029,13 +1022,15 @@ copia:Shotlist a owl:Class ;
     rdfs:label "Shotlist" ;
     rdfs:comment "The lines that were fired, in fired order, kept in the body. Every shot list comes from a brief; naming which one is what makes the pair worth keeping." ;
     git-lex:authoringGuidance """
-## References (required — a shot list will not save without one)
-Name the Brief this list was fired from in `relatedToId`, angle-bracket form:
-<copia/Brief/identifier>. There is no relatedToBriefId any more.
+Required, in the frontmatter, not the body: name the Brief this list was fired
+from in the `relatedToId` key, angle-bracket form: <copia/Brief/identifier>. A
+shot list will not save without it.
 
 ## The lines
-One prompt per line, in the order fired, and nothing else: no numbering, no bullets, no code fence. The firing tool sends every non-blank line under this heading exactly as written. The shot number is the line's position.
-For a video list each line is `<pan image id> <seconds>s <action id>: <the clip paragraph>`, and each Action is also named in `relatedToId`.
+One shot per line, in the order fired, and nothing else: no numbering, no bullets, no code fence. The shot number is the line's position. Each line is one of two forms:
+`prompt` - the whole line is the prompt, sent exactly as written.
+`<pan/Image/ID> setting=value ...: prompt` - built from that picture in Pan, keeping its shape. Settings are optional, use the render server's names, and are: denoising_strength (0 to 1, lower keeps more of the picture), seed, subseed, subseed_strength, batch_size (1 to 4).
+In a video list every line uses the second form and makes one 12-second clip from its picture. The only setting is seed. An Action is optional: put <copia/Action/id> before the colon, and name it in `relatedToId` too.
 
 ## Notes
 Anything about this firing - what departed from the brief, and why.
@@ -1053,14 +1048,14 @@ copia:MediumValue a rdfs:Datatype ;
 
 copia:shotlistMedium a owl:DatatypeProperty ;
     rdfs:label "shotlist medium" ;
-    rdfs:comment "One of: image, video. What the lines make. Leave it out for an image list. A list of clip lines MUST say video, or its lines are sent as picture prompts." ;
+    rdfs:comment "One of: image, video. What the lines make; left out, it means image. A list of clip lines MUST say video, or its lines are sent as picture prompts." ;
     rdfs:domain copia:Shotlist ;
     rdfs:range copia:MediumValue .
 
 copia:Query a owl:Class ;
     rdfs:subClassOf git-lex:Query , git-lex:Thing ;
     git-lex:foldered true ;
-    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
+    git-lex:authoringGuidance "Set service to the service that runs the query (git-lex, pan, ravel, horae, punctum, or syrinx for federated SERVICE queries); put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
     rdfs:label "Query" ;
     rdfs:comment "A saved read-only SPARQL 1.1 query in Copia/Query/<id>.md — single-store or federated across Copia and Pan via Syrinx SERVICE blocks." .
 
