@@ -64,7 +64,7 @@ subtexture:updatedDate a owl:DatatypeProperty ;
 
 subtexture:author a owl:DatatypeProperty ;
     rdfs:label "author" ;
-    rdfs:comment "Who authored this: '{username}-on-{substrate}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
+    rdfs:comment "Who authored this: '{username}-on-{model}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
     rdfs:domain subtexture:Thing ;
     rdfs:range xsd:string .
 

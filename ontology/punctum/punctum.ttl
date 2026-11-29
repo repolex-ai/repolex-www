@@ -90,7 +90,7 @@ punctum:cue a owl:DatatypeProperty ;
 punctum:author a owl:DatatypeProperty ;
     owl:equivalentProperty subtexture:author ;
     rdfs:label "author" ;
-    rdfs:comment "Judge or creator as '{username}-on-{substrate}' or bare '{username}'; multi-valued, do not repeat the key." ;
+    rdfs:comment "Judge or creator as '{username}-on-{model}' or bare '{username}'; multi-valued, do not repeat the key." ;
     rdfs:domain punctum:Thing ;
     rdfs:range xsd:string .
 

@@ -72,7 +72,7 @@ git-lex:updatedDate a owl:DatatypeProperty ;
 git-lex:author a owl:DatatypeProperty ;
     owl:equivalentProperty subtexture:author ;
     rdfs:label "author" ;
-    rdfs:comment "Who authored this: '{username}-on-{substrate}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
+    rdfs:comment "Who authored this: '{username}-on-{model}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
 
