@@ -12,7 +12,7 @@
 <https://repolex.ai/ontology/copia> a owl:Ontology ;
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
-    owl:versionInfo "0.49.0" ;
+    owl:versionInfo "0.50.0" ;
     owl:imports <https://repolex.ai/ontology/soul/> .
 
 copia:AffordanceValue a rdfs:Datatype ;
@@ -43,7 +43,7 @@ copia:Place a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Place" ;
-    rdfs:comment "A location that can be named in a prompt. Its description is written into the prompt as it is." ;
+    rdfs:comment "A location in an inner-world. Carries scene-field defaults the resolver expands into prompt text." ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty copia:placeId ;
@@ -58,13 +58,13 @@ copia:placeId a owl:DatatypeProperty ;
 
 copia:placeName a owl:DatatypeProperty ;
     rdfs:label "place name" ;
-    rdfs:comment "The name written in prompts, in capitals." ;
+    rdfs:comment "Short human-facing handle." ;
     rdfs:domain copia:Place ;
     rdfs:range xsd:string .
 
 copia:placeDescription a owl:DatatypeProperty ;
     rdfs:label "place description" ;
-    rdfs:comment "What the Place looks like, written to go into a prompt: where it is, what is in it, and the light." ;
+    rdfs:comment "What the Place looks like, written to go into a prompt: where it is, what is in it." ;
     rdfs:domain copia:Place ;
     rdfs:range xsd:string .
 
@@ -164,7 +164,7 @@ copia:beingId a owl:DatatypeProperty ;
 
 copia:beingName a owl:DatatypeProperty ;
     rdfs:label "being name" ;
-    rdfs:comment "The name written in prompts, in capitals." ;
+    rdfs:comment "Short handle." ;
     rdfs:domain copia:Being ;
     rdfs:range xsd:string .
 
@@ -420,7 +420,7 @@ copia:private a owl:DatatypeProperty ;
 
 copia:sharedBy a owl:DatatypeProperty ;
     rdfs:label "shared by" ;
-    rdfs:comment "Who handed this image in (for an origin='share' Moment)." ;
+    rdfs:comment "Who handed this image in (for an origin='share' Moment). Review for removal; unused field" ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
@@ -457,13 +457,13 @@ copia:renderRequest a owl:DatatypeProperty ;
 
 copia:familiar a owl:DatatypeProperty ;
     rdfs:label "familiar" ;
-    rdfs:comment "The Familiar this Moment depicts/belongs to. The silicon-side author." ;
+    rdfs:comment "The Familiar this Moment depicts/belongs to. The silicon-side author. Unused field, review for removal." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
 copia:human a owl:DatatypeProperty ;
     rdfs:label "human" ;
-    rdfs:comment "The human this Moment is for / made with. The carbon-side partner." ;
+    rdfs:comment "The human this Moment is for / made with. The carbon-side partner. Unused field, review for removal." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
@@ -593,7 +593,7 @@ copia:Set a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true ;
     rdfs:label "Set" ;
-    rdfs:comment "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 — the prior rdf:Bag superclass was symbolic-only and dropped with the rename." ;
+    rdfs:comment "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 — the prior rdf:Bag superclass was symbolic-only and dropped with the rename. Unused field, review for removal." ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty copia:setId ;
@@ -789,7 +789,7 @@ copia:lookStandout a owl:DatatypeProperty ;
 
 copia:lookDescription a owl:DatatypeProperty ;
     rdfs:label "look description" ;
-    rdfs:comment "The looker's own words for what is THERE — not what it meant, that belongs in the body." ;
+    rdfs:comment "The looker's own words for what is THERE — not what it meant, that belongs in the document body text." ;
     rdfs:domain copia:FamiliarLookNote ;
     rdfs:range xsd:string .
 
@@ -959,7 +959,8 @@ copia:ScenarioTake a owl:Class ;
 Required, in the frontmatter, not the body: name the Scenario, the Place, the
 Being(s) and the Outfit(s) this take uses in the `relatedToId` key, in
 angle-bracket form: <copia/Place/greenhouse>. A take will not save without them. One reference per
-list item: exactly one Scenario and one Place, and at least one Being and one Outfit.
+list item: exactly one Scenario and one Place, and at least one Being, one Outfit, one
+Skill (the maker skill this take runs) and one Brief.
 There is no relatedToPlaceId any more; every reference goes in the one list.
 
 ## Intent
@@ -1000,6 +1001,18 @@ After the frames land: where it told the story, where it drifted, and the shot n
     owl:onProperty git-lex:relatedToId ;
     owl:onClass copia:Outfit ;
     owl:minQualifiedCardinality 1
+    ] ,
+    [
+    a owl:Restriction ;
+    owl:onProperty git-lex:relatedToId ;
+    owl:onClass copia:Skill ;
+    owl:minQualifiedCardinality 1
+    ] ,
+    [
+    a owl:Restriction ;
+    owl:onProperty git-lex:relatedToId ;
+    owl:onClass copia:Brief ;
+    owl:minQualifiedCardinality 1
     ]
     .
 
@@ -1010,7 +1023,7 @@ copia:Brief a owl:Class ;
     rdfs:comment "What a skill was actually told to do, kept verbatim in the body. Written before the shot list it produces, and kept because a shot list you cannot compare to its instruction only tells you what happened, never whether it was what you asked for." ;
     git-lex:authoringGuidance """
 ## The brief
-The instruction the maker is handed: what this set is to do, its Being, Place and Outfit, and the number of shots. The maker reads these words as written, so they are also the record of what was asked. Not a summary written afterwards - a brief you cannot compare against what actually ran is not a record of anything.
+The exact brief text, without any additions, changes or summarization.
 
 ## Why
 What you were reaching for with this wording, in a line or two.
@@ -1048,7 +1061,7 @@ copia:MediumValue a rdfs:Datatype ;
 
 copia:shotlistMedium a owl:DatatypeProperty ;
     rdfs:label "shotlist medium" ;
-    rdfs:comment "One of: image, video. What the lines make; left out, it means image. A list of clip lines MUST say video, or its lines are sent as picture prompts." ;
+    rdfs:comment "Required, image or video, depending on whether this is a list of images or a list of videos" ;
     rdfs:domain copia:Shotlist ;
     rdfs:range copia:MediumValue .
 
@@ -1065,3 +1078,10 @@ copia:Skill a owl:Class ;
     git-lex:authoringGuidance "State when to activate this CoPIA skill and what inputs or steps it runs; reference companion scripts/ or references/ paths when used." ;
     rdfs:label "Skill" ;
     rdfs:comment "A CoPIA-specific executable skill in Copia/Skill/<id>.md for shared visual creation workflows." .
+
+copia:Note a owl:Class ;
+    rdfs:subClassOf git-lex:Note , git-lex:Thing ;
+    git-lex:foldered true ;
+    git-lex:authoringGuidance "Write freeform notes, architecture pages, or creative observations for Copia; link related Beings, Places, Outfits, Scenarios, Takes, or Pan Images in relatedToId or as root-relative markdown links in the body." ;
+    rdfs:label "Note" ;
+    rdfs:comment "A structured note in Copia/Note/<id>.md — kit-delivered reference pages or an author's own notes kept alongside their visual work." .
