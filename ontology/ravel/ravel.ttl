@@ -8,7 +8,7 @@
     a owl:Ontology ;
     rdfs:label "Ravel ontology" ;
     rdfs:comment "Transcript-graph vocabulary: conversational turns and the reader-annotation layer over them. Graph-only — no authored documents." ;
-    owl:versionInfo "0.10.0" .
+    owl:versionInfo "0.11.0" .
 
 ravel:Turn a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
@@ -167,6 +167,65 @@ ravel:exhibits a owl:DatatypeProperty ;
     rdfs:label "exhibits" ;
     rdfs:comment "The world-claim predicate: <<( turn ravel:exhibits 'detection-slug' )>>. Appears ONLY inside unasserted RDF 1.2 triple terms (via rdf:reifies) — asserting it directly is a modeling error; the belief layer exists so the graph never asserts what a reader merely claims." ;
     rdfs:range xsd:string .
+
+ravel:ReaderGraph a owl:Class ;
+    rdfs:subClassOf ravel:NamedGraph ;
+    rdfs:label "ReaderGraph" ;
+    rdfs:comment "A named graph holding one reader's findings for one conversation, apart from the transcript. Replaced whole when the reader runs again; reading the transcript in again does not clear it. Not part of the store's default query view: ask for it by name." .
+
+ravel:readerVersion a owl:DatatypeProperty ;
+    rdfs:label "readerVersion" ;
+    rdfs:comment "The version of the reader's method that produced a ReaderGraph's findings. Changes when the same conversation would be read differently." ;
+    rdfs:domain ravel:ReaderGraph ;
+    rdfs:range xsd:string .
+
+ravel:readerBackend a owl:DatatypeProperty ;
+    rdfs:label "readerBackend" ;
+    rdfs:comment "Which of a reader's interchangeable parts produced a ReaderGraph's findings ('pattern', 'gliner'). An open string, so a new part needs no new term." ;
+    rdfs:domain ravel:ReaderGraph ;
+    rdfs:range xsd:string .
+
+ravel:computedThrough a owl:ObjectProperty ;
+    rdfs:label "computedThrough" ;
+    rdfs:comment "The last turn a ReaderGraph's findings cover. Turns after it have not been read yet." ;
+    rdfs:domain ravel:ReaderGraph ;
+    rdfs:range ravel:Turn .
+
+ravel:Entity a owl:Class ;
+    rdfs:subClassOf subtexture:Thing ;
+    rdfs:label "Entity" ;
+    rdfs:comment "One thing a reader recognises across the turns it reads, under that reader's own canonical form. Scoped to one reader and one soul; it carries no type, because a reader may type two mentions of one thing differently." .
+
+ravel:entityId a owl:DatatypeProperty ;
+    rdfs:label "entityId" ;
+    rdfs:comment "The reader's canonical form for this entity. Unique within one reader in one soul." ;
+    rdfs:domain ravel:Entity ;
+    rdfs:range xsd:string .
+
+ravel:mentions a owl:ObjectProperty ;
+    rdfs:label "mentions" ;
+    rdfs:comment "From an oa:Annotation over a span of a turn to the Entity that span names." ;
+    rdfs:range ravel:Entity .
+
+ravel:RelationClaim a owl:Class ;
+    rdfs:subClassOf subtexture:Thing ;
+    rdfs:label "RelationClaim" ;
+    rdfs:comment "A reader's claim that one Entity relates to another, as said in one turn. It reifies <<( subject-entity predicate object-entity )>>, a triple term that is never asserted; the predicate is an IRI in the reader's own namespace and is not declared here. prov:wasDerivedFrom links it to the two mentions it was read from." .
+
+ravel:PolarityValue a rdfs:Datatype ;
+    owl:oneOf ("assert" "retract" "question") .
+
+ravel:polarity a owl:DatatypeProperty ;
+    rdfs:label "polarity" ;
+    rdfs:comment "How the turn states the relation: 'assert' (says it holds), 'retract' (withdraws an earlier assertion) or 'question' (asks whether it holds)." ;
+    rdfs:domain ravel:RelationClaim ;
+    rdfs:range ravel:PolarityValue .
+
+ravel:supersedes a owl:ObjectProperty ;
+    rdfs:label "supersedes" ;
+    rdfs:comment "From a RelationClaim with polarity 'retract' to the earlier RelationClaim it withdraws. Every retraction has one; no other claim has any." ;
+    rdfs:domain ravel:RelationClaim ;
+    rdfs:range ravel:RelationClaim .
 
 ravel:Memory a owl:Class ;
     rdfs:subClassOf subtexture:Thing ;
